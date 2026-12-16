@@ -4,7 +4,7 @@ Binary features use Welch's t-test, counts and continuous features Spearman's
 rho, and categorical features Kruskal-Wallis. P-values are Benjamini-Hochberg
 corrected over all tested features.
 
-Inputs:  data/pl_ratings.csv (or data/bt_ratings.csv), data/combined/RobotDescriptors.csv,
+Inputs:  data/pl_ratings.csv (or data/bt_ratings.csv), data/romo_descriptors.csv,
          data/coding/final_rater_{A,B}.csv (for Cohen's kappa)
 Outputs: printed table, results/figures/robomorphism_features.{png,pdf},
          results/robomorphism_features_table.md (LaTeX for Tables 2-4)
@@ -30,7 +30,7 @@ from coder_agreement import build_pairs, cohens_kappa, load_codings
 # ─── Paths ────────────────────────────────────────────────────────────────────
 
 ROOT      = Path(__file__).parent.parent
-DESC_PATH = ROOT / "data" / "combined" / "RobotDescriptors.csv"
+DESC_PATH = ROOT / "data" / "romo_descriptors.csv"
 OUT_PATH  = ROOT / "results" / "figures" / "robomorphism_features.png"
 TABLE_PATH = ROOT / "results" / "robomorphism_features_table.md"
 
@@ -95,7 +95,7 @@ def short_label(feature):
 
 SKIP_COLS = {"Robot", "Link"}
 
-# RobotDescriptors.csv marks a value nobody has looked up with "UNK".
+# romo_descriptors.csv marks a value nobody has looked up with "UNK".
 # The numeric branch drops it when float() fails; the categorical branch has to
 # filter it explicitly or "UNK" becomes a country of its own.
 UNKNOWN = "UNK"
@@ -139,17 +139,6 @@ CATEGORICAL_COLS = {
 # feature-coding spreadsheet. This is a permanent difference between the two
 # sources, not stale data -- regenerating the ratings does not resolve it, and
 # without this map those five robots drop out of every result.
-#
-# "Hexa" is a compatibility shim. Firestore document 9 is Boston Dynamics
-# Handle, misnamed "Hexa" until it was corrected on 2026-08-28 (see the note in
-# scripts/pull_data.py), and it collides with "HEXA" -- the Vincross hexapod --
-# as soon as names are lowercased, so Handle's score used to overwrite HEXA's.
-# The ratings files have since been regenerated and now say "Handle", so this
-# entry is a no-op for current data; it is kept so an older ratings file still
-# loads correctly instead of tripping the duplicate-key guard below. The match
-# is exact-case: "HEXA" must never be remapped.
-EXACT_NAME_FIXES = {"Hexa": "Handle"}
-
 RATING_ALIASES = {
     "acm":             "ACM-R5H",
     "flapper nimble":  "Flapper Nimble+",
@@ -161,7 +150,7 @@ RATING_ALIASES = {
 
 def canonical_robot(name):
     """Ratings-file robotName -> the spelling used in the descriptor table."""
-    name = EXACT_NAME_FIXES.get(name.strip(), name.strip())
+    name = name.strip()
     return RATING_ALIASES.get(name.lower(), name).lower().strip()
 
 
@@ -379,7 +368,7 @@ def write_table(results, alpha, config, path=TABLE_PATH):
     md = f"""# Robomorphism feature tests (LaTeX)
 
 All {len(results)} robot features tested against the {SCORE_LABEL}, from
-`data/{config['path'].name}` and `data/combined/RobotDescriptors.csv`.
+`data/{config['path'].name}` and `data/romo_descriptors.csv`.
 {n_sig} are significant at Benjamini--Hochberg FDR $p_{{corr}} < {alpha}$ and are
 marked with an asterisk; the rest are listed so the multiple-comparison
 denominator ({len(results)} tests) and the near-misses are on the record. The

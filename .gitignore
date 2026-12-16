@@ -3,3 +3,4 @@ data/external/*
 !data/external/README.md
 data/combined/
 __pycache__/
+.venv/

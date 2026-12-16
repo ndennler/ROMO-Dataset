@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robomorphic by Design: what makes a robot look like a robot?</title>
+<meta name="description" content="ROMO scores 201 robots on robot-, human-, animal-, and machine-likeness, from rankings by 248 people. HRI 2027.">
+<!-- Link previews. Change the address here if the page moves. -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Robomorphic by Design: what makes a robot look like a robot?">
+<meta property="og:description" content="201 robots scored on robot-, human-, animal-, and machine-likeness, from rankings by 248 people. HRI 2027.">
+<meta property="og:url" content="https://ndennler.github.io/ROMO-Dataset/">
+<meta property="og:image" content="https://ndennler.github.io/ROMO-Dataset/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Google Scholar -->
+<meta name="citation_title" content="Robomorphic by Design: Measuring and Decomposing Robot-like Design from Rankings Across 201 Robots">
+<meta name="citation_author" content="Dennler, Nathaniel">
+<meta name="citation_author" content="Bobu, Andreea">
+<meta name="citation_author" content="Correia, Filipa">
+<meta name="citation_publication_date" content="2027">
+<meta name="citation_pdf_url" content="https://ndennler.github.io/ROMO-Dataset/paper.pdf">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="wrap">
+  <h1>Robomorphic by Design</h1>
+  <p class="subtitle">Measuring and Decomposing Robot-like Design from Rankings Across 201 Robots</p>
+  <p class="authors">Nathaniel Dennler<sup>1</sup>, Andreea Bobu<sup>1</sup>, and Filipa Correia<sup>2</sup></p>
+  <p class="affiliations"><sup>1</sup> MIT CSAIL &nbsp; <sup>2</sup> Interactive Technologies Institute, University of Lisbon</p>
+  <p class="affiliations">HRI 2027, March 8–12, Santa Clara, CA</p>
+  <nav class="links" aria-label="Paper resources">
+    <a class="main" href="paper.pdf">Paper (PDF)</a>
+    <a href="https://github.com/ndennler/ROMO-Dataset">Code</a>
+    <a href="https://github.com/ndennler/ROMO-Dataset#data">Dataset</a>
+    <a href="#cite">Cite</a>
+  </nav>
+</header>
+
+<section class="wrap" aria-label="Robots from least to most robot-like">
+  <ol id="spectrum"></ol>
+  <div class="scale" aria-hidden="true"></div>
+  <p class="ends"><span>Least robot-like</span><span>Most robot-like</span></p>
+</section>
+
+<section class="wrap text">
+  <h2>Abstract</h2>
+  <p>Robot morphology shapes how people perceive, relate to, and interact with robots, yet most systematic research on design-driven perception has focused on human-likeness. This paper presents the first systematic investigation of robot-likeness in robot design. We conducted an online user study (N=248) in which participants evaluated 201 robots along four perceptual axes (i.e., robot-likeness, human-likeness, animal-likeness, and machine-likeness), and computed rank-based scores for each robot on each axis to establish a measure of robot-likeness alongside the other three. We show that these rank-derived scores are valid and reliable, and that robot-likeness is a distinct construct from human-, animal-, and machine-likeness. It is the strongest predictor of perceived competence and is positively associated with likeability. We further link robot-likeness to concrete design features, such as hard or plastic exteriors and articulated bodies, and release these results as the RObot-like MOrphology (ROMO) dataset, a public resource to further study robot-likeness. This work aims to define and measure robot-likeness as a new dimension of robot morphology.</p>
+</section>
+
+<section class="wrap" id="explore">
+  <h2>Explore the 201 robots</h2>
+  <p class="text">Each dot is a robot, placed by its score from 0 to 100. Pick an axis, then point at or tap a dot.</p>
+  <div class="controls">
+    <div id="axes" role="group" aria-label="Axis"></div>
+    <label>Find a robot <input id="search" list="names" autocomplete="off" placeholder="e.g. Pepper"></label>
+    <datalist id="names"></datalist>
+  </div>
+  <div class="explorer">
+    <div id="plot">
+      <svg id="swarm" tabindex="0" role="img" aria-label="Robots by score. Use the left and right arrow keys to step through them."></svg>
+    </div>
+    <article id="card" aria-live="polite"></article>
+  </div>
+  <details>
+    <summary>Show all scores as a table</summary>
+    <div class="scroll tall"><table id="scores"></table></div>
+  </details>
+</section>
+
+<section class="wrap">
+  <h2>Design features linked to looking more or less robot-like</h2>
+  <p class="text">The difference in average robot-likeness score between robots with and without each feature. These are the largest significant differences in each direction, out of 65 features tested. They show association, not cause.</p>
+  <div id="features"></div>
+</section>
+
+<section class="wrap">
+  <h2>Robot-like robots are seen as competent</h2>
+  <p class="text">Robot-likeness had the strongest correlation with competence of the four axes. Unlike human-likeness, it was not linked to discomfort, and unlike machine-likeness, it was not linked to lower warmth.</p>
+  <div class="scroll"><table id="heatmap"></table></div>
+  <p class="note">Pearson correlations across 201 robots. * p &lt; .05, ** p &lt; .01, *** p &lt; .001, corrected for multiple comparisons.</p>
+</section>
+
+<section class="wrap text">
+  <h2>Use the dataset</h2>
+  <p>The repository has the scores, the rankings behind them, coded design features, the robot images, the analysis code, and both web surveys. To reproduce the results with <a href="https://docs.astral.sh/uv/">uv</a>:</p>
+<pre><code>git clone https://github.com/ndennler/ROMO-Dataset.git
+cd ROMO-Dataset
+uv run run_all.py</code></pre>
+  <p>If you only need the scores, download <a href="https://github.com/ndennler/ROMO-Dataset/blob/main/data/pl_ratings.csv">pl_ratings.csv</a>.</p>
+
+  <h2 id="cite">Cite</h2>
+<pre><code id="bibtex">@inproceedings{dennler2027robomorphic,
+  title     = {Robomorphic by Design: Measuring and Decomposing Robot-like Design from Rankings Across 201 Robots},
+  author    = {Dennler, Nathaniel and Bobu, Andreea and Correia, Filipa},
+  booktitle = {Proceedings of the ACM/IEEE International Conference on Human-Robot Interaction (HRI '27)},
+  year      = {2027}
+}</code></pre>
+  <button id="copy" type="button">Copy BibTeX</button>
+</section>
+
+<footer class="wrap">
+  <p>ROMO builds on <a href="https://interaction-lab.github.io/robot-metaphors">MUFaSAA</a>. Robot images belong to their respective owners.</p>
+</footer>
+
+<script src="data.js"></script>
+<script src="page.js"></script>
+</body>
+</html>

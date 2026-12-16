@@ -4,18 +4,11 @@ Attributes are per-robot means: MUFaSAA's published ratings for 166 robots and
 our perception study for the other 35. Stars use Benjamini-Hochberg corrected
 p-values over all 40 cells.
 
---as-published reproduces the figure printed in the paper. That figure was made
-before a naming error was fixed: the robot Handle was recorded as "Hexa", which
-collided with a different robot, HEXA, once names were lowercased. Handle was
-dropped and HEXA was paired with Handle's scores (n = 200). The default uses
-the corrected data (n = 201).
-
 Inputs:  data/pl_ratings.csv (or data/bt_ratings.csv), data/combined/RobotAverages.csv
 Output:  printed tables, results/figures/attribute_correlations.{png,pdf}
 
 Usage:
     python analysis/attribute_correlations.py --save
-    python analysis/attribute_correlations.py --as-published --save
 """
 
 import argparse
@@ -155,17 +148,12 @@ def load_mufasaa(path):
 
 # ─── Main ─────────────────────────────────────────────────────────────────────
 
-def main(ratings, min_matches, save, scale=None, as_published=False):
+def main(ratings, min_matches, save, scale=None):
     if not use_atkinson_hyperlegible():
         print("Note: Atkinson Hyperlegible not found; using the matplotlib default font.\n")
 
     config = RATINGS_CONFIG[ratings]
     rating_data = load_morphism_ratings(config["path"], config["col_suffix"], min_matches)
-    out_path = OUT_PATH
-    if as_published:
-        # Reproduce the name collision behind the printed Figure 4.
-        rating_data["hexa"] = rating_data.pop("handle")
-        out_path = OUT_PATH.with_stem(OUT_PATH.stem + "_as_published")
     muf_data = load_mufasaa(MUF_PATH)
 
     scales = [scale] if scale else SCALE_IDS
@@ -245,8 +233,8 @@ def main(ratings, min_matches, save, scale=None, as_published=False):
     plt.tight_layout(rect=[0, 0, 1, 0.94])
 
     if save:
-        out_path.parent.mkdir(parents=True, exist_ok=True)
-        outputs = [out_path, out_path.with_suffix(".pdf")]
+        OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
+        outputs = [OUT_PATH, OUT_PATH.with_suffix(".pdf")]
         for out in outputs:
             fig.savefig(out, dpi=150, bbox_inches="tight")
         print("\nSaved to " + " and ".join(str(o) for o in outputs))
@@ -266,7 +254,5 @@ if __name__ == "__main__":
                         help="Minimum matches required per scale to include a robot (default 2)")
     parser.add_argument("--save", action="store_true",
                         help="Save to results/figures/attribute_correlations.png instead of showing")
-    parser.add_argument("--as-published", action="store_true",
-                        help="Reproduce the printed figure, including its Handle/HEXA name collision")
     args = parser.parse_args()
-    main(ratings=args.ratings, min_matches=args.min_matches, save=args.save, scale=args.scale, as_published=args.as_published)
+    main(ratings=args.ratings, min_matches=args.min_matches, save=args.save, scale=args.scale)

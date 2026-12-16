@@ -1,0 +1,22 @@
+[project]
+name = "romo-dataset"
+version = "1.0.0"
+description = "ROMO: RObot-like MOrphology dataset, analysis code, and surveys"
+readme = "README.md"
+requires-python = ">=3.10,<3.13"  # the versions the pinned numpy and scipy support
+# Keep requirements.txt (for pip) the same.
+dependencies = [
+    "matplotlib==3.9.2",
+    "numpy==1.26.4",
+    "pandas==2.2.2",
+    "scipy==1.14.0",
+    "openpyxl==3.1.5",
+]
+
+[dependency-groups]
+# Only for survey/export.py --firebase
+firebase = ["firebase-admin>=6.5"]
+
+[tool.uv]
+package = false  # scripts to run, not a package to install
+default-groups = []

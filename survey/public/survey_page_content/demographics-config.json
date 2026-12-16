@@ -1,0 +1,27 @@
+{
+  "genderOptions": [
+    { "value": "woman",             "label": "Woman" },
+    { "value": "man",               "label": "Man" },
+    { "value": "non-binary",        "label": "Non-binary / gender non-conforming" },
+    { "value": "self-describe",     "label": "Prefer to self-describe", "selfDescribe": true },
+    { "value": "prefer-not-to-say", "label": "Prefer not to say" }
+  ],
+
+  "educationOptions": [
+    { "value": "less-than-high-school", "label": "No School Leaving Certificate" },
+    { "value": "high-school",           "label": "High school diploma or equivalent" },
+    { "value": "bachelor",              "label": "Bachelor's degree" },
+    { "value": "master",                "label": "Master's degree" },
+    { "value": "doctoral",              "label": "Doctoral or Professional degree" }  ],
+
+  "robotFamiliarityStatements": [
+    "I have seen robots before, e.g., in the media.",
+    "I have had the opportunity to gain experience with real robots.",
+    "I have taken part in similar studies with or about robots.",
+    "I have programmed robots.",
+    "I have contributed to the development of a robot.",
+    "My studies have been related to robotics.",
+    "My work projects have been related to robotics.",
+    "I have consulted scientific and technical content related to robotics."
+  ]
+}

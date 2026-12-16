@@ -7,17 +7,30 @@ ROMO scores 201 robots from 0 to 100 on four perceptual axes: human-likeness,
 animal-likeness, machine-likeness, and robot-likeness. The scores come from
 rankings by 248 participants.
 
+[Project page](https://ndennler.github.io/ROMO-Dataset/) | [Paper](docs/paper.pdf)
+
 **If you only want the scores, use [`data/pl_ratings.csv`](data/pl_ratings.csv).**
 
 ## Reproduce the paper
+
+With [uv](https://docs.astral.sh/uv/getting-started/installation/):
+
+```bash
+uv run run_all.py
+```
+
+The first run installs Python and the packages into `.venv/`, at the versions in
+`uv.lock`. To run one script, use `uv run analysis/validity.py`, for example.
+
+Without uv, use Python 3.10 to 3.12:
 
 ```bash
 pip install -r requirements.txt
 python run_all.py
 ```
 
-Figures 4 and 6, Tables 2-4, and the validity checks also need data from other
-projects, which is not redistributed here.
+Figure 4 and the validity checks also need data from other projects, which is not
+redistributed here.
 [`data/external/README.md`](data/external/README.md) says where to download it.
 Without it, those steps are skipped and everything else still runs.
 
@@ -38,18 +51,10 @@ This takes under a minute on a laptop and writes everything to `results/`.
 | Figure 8 | `regularization_sensitivity.py` | `figures/pl_reg_sensitivity.pdf` |
 | Appendix B.4: coder agreement | `coder_agreement.py` | `logs/coder_agreement.txt` |
 
-Figures 2 and 7 are screenshots of the survey interface.
+Figures 2 and 7 are screenshots of the survey interface, which is in [`survey/`](survey/).
 
 ### Known differences from the paper
 
-- **Figure 4.** The printed figure was made before a naming error was fixed. The
-  robot Handle had been recorded as "Hexa", which collided with a different
-  robot, HEXA, so Handle was dropped and HEXA was given its scores (n = 200).
-  With the correct data (n = 201), coefficients change by at most .02, and
-  machine-likeness is significantly correlated with likeability (r = .16,
-  corrected p = .033), where the printed figure shows no significant
-  correlation. `attribute_correlations.py --as-published` reproduces the
-  printed version.
 - **Table 1.** Random splits depend on the order of participant IDs, which were
   randomized for release, so values differ slightly in the third decimal.
 - **Ranking-study gender counts.** The paper counts five repeat submissions.
@@ -61,6 +66,25 @@ Figures 2 and 7 are screenshots of the survey interface.
   ratings and did not finish. Those 10 pages are part of the averages.
 - **Human-likeness validity.** r is .888, printed as .88.
 
+## Run the surveys
+
+[`survey/`](survey/) has the two web surveys that collected this data. They run on
+your own computer and save responses there:
+
+```bash
+uv run survey/server.py    # or: python survey/server.py
+```
+
+Then open http://localhost:8000. You can also connect your own Firebase project to
+collect responses online. See [`survey/README.md`](survey/README.md).
+
+## Project page
+
+[`docs/`](docs/) is the [project page](https://ndennler.github.io/ROMO-Dataset/), which
+GitHub Pages serves. Its text is in `docs/index.html`. If the scores or results change,
+run `uv run docs/build.py` to update its data and images. To preview it, open
+`docs/index.html` in a browser.
+
 ## Data
 
 | File | Contents |
@@ -69,14 +93,14 @@ Figures 2 and 7 are screenshots of the survey interface.
 | `data/rankings.csv` | One row per ranking page. Robots are ordered left (least) to right (most); `X` is the position along the axis |
 | `data/perception_ratings.csv` | One row per rating page: a participant's social or functional ratings of one robot |
 | `data/perception_averages.csv` | Mean of those ratings for each of the 35 robots we added |
-| `data/romo_descriptors.csv` | Coded design features. The 23 features we added cover all 201 robots; the rest are filled only for our 35, and come from MUFaSAA for the others. `UNK` means unknown |
+| `data/romo_descriptors.csv` | Coded design features for all 201 robots. We coded 23 new features for every robot, and MUFaSAA's features for our 35; MUFaSAA's values for its 166 robots are [included with permission](#mufasaas-features). `UNK` means unknown, and blank means missing in MUFaSAA |
 | `data/feature_definitions.csv` | Definitions of the 23 added features. MUFaSAA's are in its `FeatureExplanation.csv` |
 | `data/robots.csv` | Robot names, image files, and source links |
 | `data/demographics_summary.csv` | Participant demographics, as totals |
 | `data/coding/` | Both coders' feature codings, before and after disagreements were reviewed |
 | `data/loeffler_robot_names.csv` | Our matching of Löffler et al.'s robot IDs to robot names |
 | `data/external/` | Where to download the other datasets |
-| `data/combined/` | Created by `combine_with_mufasaa.py`: ratings and features for all 201 robots |
+| `data/combined/` | Created by `combine_with_mufasaa.py`: perception averages for all 201 robots |
 | `images/` | The image of each robot shown to participants |
 
 In `perception_ratings.csv`, agreement items run from -3 to 3, and `ROLE`,
@@ -89,7 +113,15 @@ machine-likeness, and `robomorphism` robot-likeness.
 
 Five robots have longer names in `romo_descriptors.csv` than elsewhere: ACM-R5H
 (ACM), Flapper Nimble+ (Flapper Nimble), Unitree G1 (G1), Unitree Go2 (Go2), and
-myCobot 280 (myCobot). HEXA and Handle are different robots.
+myCobot 280 (myCobot).
+
+### MUFaSAA's features
+
+The values for MUFaSAA's 166 robots, in the columns from `Link` to `Low Shoulder-Hip
+Ratio`, come from its `RobotDescriptors.csv` and are included with permission. We
+cleaned them as follows: "9" in a 0/1 column means missing and is blanked; ear counts
+become presence; and a range becomes its midpoint ("3-4" wheels -> 3.5) or, if
+open-ended ("2+"), its lower bound. Please cite MUFaSAA if you use them.
 
 ## Privacy
 
@@ -110,8 +142,10 @@ Robot images belong to their respective owners; see the links in
 
 ## License
 
-- **Code** (`analysis/`, `run_all.py`): [MIT](LICENSE).
+- **Code** (`analysis/`, `survey/`, `docs/`, `run_all.py`): [MIT](LICENSE). The bundled marked
+  library (MIT) and Atkinson Hyperlegible font keep their own licenses.
 - **Data and results** (`data/`, `results/`):
   [CC BY 4.0](LICENSE-DATA). Please cite the paper if you use them.
-- **Robot images** (`images/`, and where they appear in `results/`): not covered by
+- **Robot images** (`images/`, and where they appear in `results/` and `docs/`): not covered by
   either license. They remain the property of their respective owners.
+- **Paper** (`docs/paper.pdf`): not covered by either license.

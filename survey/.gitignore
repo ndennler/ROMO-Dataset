@@ -1,0 +1,13 @@
+# Participants' responses: never commit these
+responses/
+
+# Firebase keys and local state
+*adminsdk*.json
+*service*account*.json
+.firebase/
+.firebaserc
+*-debug.log
+
+# Copied in by prepare_firebase.py
+public/images/
+public/robots.json

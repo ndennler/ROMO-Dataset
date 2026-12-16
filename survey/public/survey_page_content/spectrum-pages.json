@@ -1,0 +1,22 @@
+{
+  "anthropomorphism": {
+    "instructions": "Drag each robot onto the spectrum to indicate how **human-like** it appears to you.",
+    "leftLabel": "Least human-like",
+    "rightLabel": "Most human-like"
+  },
+  "zoomorphism": {
+    "instructions": "Drag each robot onto the spectrum to indicate how **animal-like** it appears to you.",
+    "leftLabel": "Least animal-like",
+    "rightLabel": "Most animal-like"
+  },
+  "mechanomorphism": {
+    "instructions": "Drag each robot onto the spectrum to indicate how **machine-like** it appears to you.",
+    "leftLabel": "Least machine-like",
+    "rightLabel": "Most machine-like"
+  },
+  "robomorphism": {
+    "instructions": "Drag each robot onto the spectrum to indicate how **robot-like** it appears to you.",
+    "leftLabel": "Least robot-like",
+    "rightLabel": "Most robot-like"
+  }
+}

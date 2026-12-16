@@ -1,0 +1,10 @@
+{
+  "hosting": {
+    "public": "public",
+    "predeploy": ["python3 prepare_firebase.py"],
+    "ignore": ["**/.*"]
+  },
+  "firestore": {
+    "rules": "firestore.rules"
+  }
+}

@@ -11,6 +11,7 @@ Output:  data/pl_ratings.csv (or data/bt_ratings.csv)
 Usage:
     python analysis/fit_ratings.py
     python analysis/fit_ratings.py --model bt --reg 0.5
+    python analysis/fit_ratings.py --input survey/responses/rankings.csv --output my_ratings.csv
 """
 
 import argparse
@@ -157,8 +158,8 @@ def fit_pl(pages, sid, robot_idx, n_robots, reg):
 
 # ─── Main ─────────────────────────────────────────────────────────────────────
 
-def main(model, reg):
-    pages = load_placements(RESPONSES_PATH)
+def main(model, reg, input_path=RESPONSES_PATH, output_path=None):
+    pages = load_placements(input_path)
     print(f"Loaded {len(pages)} spectrum page submission(s).")
 
     all_robots = sorted({name for p in pages for name, _ in p["robots"]})
@@ -179,6 +180,9 @@ def main(model, reg):
                 matches[sid][name_a] += 1
                 matches[sid][name_b] += 1
 
+        if not any(p["spectrumId"] == sid for p in pages):
+            print(f"{sid}: no rankings")
+            continue
         theta, n_events = fit_fn(pages, sid, robot_idx, n_robots, reg)
         # Normalise to [0, 100] using only robots that appeared in this scale
         active = [i for name, i in robot_idx.items() if matches[sid][name] > 0]
@@ -195,7 +199,7 @@ def main(model, reg):
     unit = "pairwise comparison(s)" if model == "bt" else "ranking event(s)"
     print(f"Processed {total_events} {unit} across {n_robots} unique robot(s).")
 
-    output_path = OUTPUT_PATHS[model]
+    output_path = output_path or OUTPUT_PATHS[model]
     with open(output_path, "w", newline="") as f:
         writer = csv.writer(f)
         header = ["robotName"]
@@ -222,5 +226,7 @@ if __name__ == "__main__":
     parser.add_argument("--model",         choices=["bt", "pl"], default="pl",
                         help="bt = Bradley-Terry (pairwise), pl = Plackett-Luce (full ranking). Default pl")
     parser.add_argument("--reg",           type=float, default=1.0,   help="L2 regularization strength on theta (default 1.0)")
+    parser.add_argument("--input",         type=Path, default=RESPONSES_PATH, help="rankings to fit (default data/rankings.csv)")
+    parser.add_argument("--output",        type=Path, help="where to save the scores (default data/pl_ratings.csv)")
     args = parser.parse_args()
-    main(model=args.model, reg=args.reg)
+    main(args.model, args.reg, args.input, args.output)

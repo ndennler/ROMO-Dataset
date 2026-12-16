@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Robot Perception Survey</title>
+  <link rel="stylesheet" href="css/fonts.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="app">
+
+    <div id="progress-indicator" style="display:none;">
+      <span id="progress-text"></span>
+    </div>
+
+    <!-- Page type: "welcome" (content inline, no fetch needed) -->
+    <div id="page-welcome">
+      <h1>Welcome to the Study</h1>
+
+      <hr class="dashed-divider" />
+
+      <p style="margin-bottom:1rem;">Thank you for your willingness to take part in this study. The study will take approximately 5 minutes, and it focuses on how people evaluate images of different robots.</p>
+      <p style="margin-bottom:0.5rem;">There are no right or wrong answers; we are just interested in your personal opinion. There are three requirements to participate in this study:</p>
+      <ul style="margin: 0 0 1rem 3rem;">
+        <li>Age above 18 years old</li>
+        <li>Normal or corrected to normal vision</li>
+        <li>Fluency in the English language</li>
+      </ul>
+      <p style="margin-bottom:1.5rem;"><strong>Do you meet the requirements to participate in the study? Are you at least 18 years old, you have normal or corrected to normal vision, and are fluent in English?</strong></p>
+
+      <div id="welcome-btn-row" class="welcome-btn-row">
+        <button id="welcome-yes-btn" class="btn btn-secondary">Yes</button>
+        <button id="welcome-no-btn" class="btn btn-secondary btn-no">No</button>
+      </div>
+
+      <p id="welcome-ineligible-msg" style="display:none; text-align:center; color:#c0392b; margin-top:1.5rem; font-weight:bold;">
+        Thank you for your interest. Unfortunately, you do not meet the requirements to participate in this study.
+      </p>
+    </div>
+
+    <!-- Page type: "consent" (content loaded from consent-perception.md) -->
+    <div id="page-consent" style="display:none;">
+      <div id="consent-content"></div>
+      <button id="consent-btn" class="btn">I Agree</button>
+    </div>
+
+    <!-- Page type: "instructions" (content loaded from perception-instructions.md) -->
+    <div id="page-instructions" style="display:none;">
+      <div id="instructions-content"></div>
+      <button id="instructions-btn" class="btn">Next</button>
+    </div>
+
+    <!-- Page type: "rating" (config loaded from rating-pages.json) -->
+    <div id="page-rating" style="display:none;">
+      <div id="rating-layout">
+        <div id="rating-questions">
+          <div id="rating-instructions"></div>
+
+          <div id="rating-battery-section">
+            <p class="demo-sublabel" id="rating-battery-prompt"></p>
+            <div id="rating-battery"></div>
+          </div>
+
+          <div id="rating-differentials"></div>
+
+          <div id="rating-tasks-section" style="display:none;">
+            <p class="demo-sublabel" id="rating-tasks-prompt"></p>
+            <div id="rating-tasks"></div>
+            <button id="rating-tasks-add" type="button" class="btn-secondary">+ Add another task</button>
+          </div>
+
+          <button id="rating-submit" class="btn" disabled>Next</button>
+        </div>
+
+        <div id="rating-robot-tile">
+          <img id="rating-robot-image" src="" alt="" />
+          <p id="rating-robot-hint">Click the image to see a larger version.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Page type: "demographics" (questions loaded from demographics-config.json) -->
+    <div id="page-demographics" style="display:none;">
+
+      <h2>About You</h2>
+
+      <div class="demo-question">
+        <label for="demo-age">Age</label>
+        <input type="number" id="demo-age" min="18" max="120" placeholder="Enter your age" required />
+      </div>
+
+      <div class="demo-question">
+        <label>Gender (select all that apply)</label>
+        <div id="demo-gender-options" class="checkbox-group"></div>
+        <input type="text" id="demo-gender-describe" placeholder="Please describe..." style="display:none;" />
+      </div>
+
+      <div class="demo-question">
+        <label for="demo-education">Highest level of education completed</label>
+        <select id="demo-education" required>
+          <option value="">Select...</option>
+        </select>
+      </div>
+
+      <div class="demo-question">
+        <label>Robot Familiarity</label>
+        <p class="demo-sublabel">Rate how often the following statements apply to you.</p>
+        <div id="demo-robot-scale"></div>
+      </div>
+
+      <button id="demo-submit" class="btn">Submit</button>
+    </div>
+
+    <!-- Page type: "thank-you" (content loaded from thank-you.md) -->
+    <div id="page-thank-you" style="display:none;">
+      <div id="thank-you-content"></div>
+    </div>
+
+  </div>
+
+  <!-- Image preview modal (shared across all page types) -->
+  <div id="image-modal" style="display:none;">
+    <div id="image-modal-backdrop"></div>
+    <div id="image-modal-content">
+      <img id="image-modal-img" src="" alt="" />
+    </div>
+  </div>
+
+  <script src="vendor/marked.min.js"></script>
+  <!-- Page order is configured via PAGE_FLOW in js/perception.js -->
+  <script type="module" src="js/perception.js"></script>
+</body>
+</html>

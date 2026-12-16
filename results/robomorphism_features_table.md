@@ -1,7 +1,7 @@
 # Robomorphism feature tests (LaTeX)
 
 All 65 robot features tested against the robomorphism score, from
-`data/pl_ratings.csv` and `data/combined/RobotDescriptors.csv`.
+`data/pl_ratings.csv` and `data/romo_descriptors.csv`.
 36 are significant at Benjamini--Hochberg FDR $p_{corr} < 0.05$ and are
 marked with an asterisk; the rest are listed so the multiple-comparison
 denominator (65 tests) and the near-misses are on the record. The

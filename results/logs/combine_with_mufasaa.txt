@@ -1,1 +1,1 @@
-201 robots with ratings, 201 with features (166 from MUFaSAA)
+201 robots with ratings (166 from MUFaSAA)

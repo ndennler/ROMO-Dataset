@@ -1,0 +1,21 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Participants can add their own responses. Nobody can read, change, or delete
+    // responses from the website; download them with export.py.
+    function ownResponse() {
+      return request.auth != null && request.resource.data.uid == request.auth.uid;
+    }
+    match /ranking_responses/{id}    { allow create: if ownResponse(); }
+    match /perception_responses/{id} { allow create: if ownResponse(); }
+
+    // How often each robot has been shown. Can only go up, one at a time.
+    function addsOne() {
+      return request.auth != null
+        && request.resource.data.keys().hasOnly(['count'])
+        && request.resource.data.count == (resource == null ? 0 : resource.data.count) + 1;
+    }
+    match /ranking_counts/{robot}    { allow read: if request.auth != null; allow create, update: if addsOne(); }
+    match /perception_counts/{robot} { allow read: if request.auth != null; allow create, update: if addsOne(); }
+  }
+}

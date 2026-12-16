@@ -1,12 +1,12 @@
 # Datasets to download
 
 Some analyses use data from other projects. It is not redistributed here. Put the
-downloads in this folder, then run `python run_all.py`. Analyses whose data is
+downloads in this folder, then run `uv run run_all.py`. Analyses whose data is
 missing are skipped. Please cite the original papers.
 
 | Dataset | Where to get it | Save here as | Needed for |
 |---|---|---|---|
-| **MUFaSAA** | [MUFaSAA.zip](https://github.com/interaction-lab/robot-metaphors/raw/main/assets/data/downloadables/MUFaSAA.zip) from the [project site](https://interaction-lab.github.io/robot-metaphors) | `MUFaSAA.zip` (do not unzip) | Figures 4 and 6, Tables 2-4, machine- and robot-likeness validity |
+| **MUFaSAA** | [MUFaSAA.zip](https://github.com/interaction-lab/robot-metaphors/raw/main/assets/data/downloadables/MUFaSAA.zip) from the [project site](https://interaction-lab.github.io/robot-metaphors) | `MUFaSAA.zip` (do not unzip) | Figure 4, machine- and robot-likeness validity |
 | **ABOT** | [abotdatabase.info/collection](https://www.abotdatabase.info/collection): "Download" the list of all 251 robots | `abot.xlsx` | Human-likeness validity |
 | **Löffler et al.** | No public download that we know of. Contact the authors of the [paper](https://doi.org/10.1145/3319502.3374788) | `realism.csv` | Animal-likeness validity |
 

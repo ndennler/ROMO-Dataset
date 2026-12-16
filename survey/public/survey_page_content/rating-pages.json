@@ -1,0 +1,106 @@
+{
+  "social": {
+    "instructions": "Look at the robot below, then rate it on the following pages. There are no right or wrong answers — we want your honest first impression.",
+    "wordBattery": {
+      "prompt": "Indicate how closely the following words are associated with the robot.",
+      "min": -3,
+      "max": 3,
+      "leftLabel": "Strongly Disagree",
+      "rightLabel": "Strongly Agree",
+      "items": [
+        { "key": "Compassionate (Warmth)", "label": "Compassionate" },
+        { "key": "Emotional (Warmth)", "label": "Emotional" },
+        { "key": "Organic (Warmth)", "label": "Organic" },
+        { "key": "Social (Warmth)", "label": "Social" },
+        { "key": "Capable (Competence)", "label": "Capable" },
+        { "key": "Competent  (Competence)", "label": "Competent" },
+        { "key": "Interactive  (Competence)", "label": "Interactive" },
+        { "key": "Responsive  (Competence)", "label": "Responsive" },
+        { "key": "Aggressive (Discomfort)", "label": "Aggressive" },
+        { "key": "Awkward (Discomfort)", "label": "Awkward" },
+        { "key": "Scary (Discomfort)", "label": "Scary" },
+        { "key": "Strange (Discomfort)", "label": "Strange" },
+        { "key": "Masculine", "label": "Masculine" },
+        { "key": "Feminine", "label": "Feminine" }
+      ]
+    },
+    "differentials": [
+      {
+        "key": "ROLE",
+        "prompt": "How would you describe the robot's role relative to you?",
+        "min": 1,
+        "max": 9,
+        "leftLabel": "A subordinate",
+        "midLabel": "A peer",
+        "rightLabel": "A superior"
+      },
+      {
+        "key": "IDENTITY CLOSENESS",
+        "prompt": "How much do you identify with this robot?",
+        "min": 1,
+        "max": 9,
+        "leftLabel": "Not at all like me",
+        "rightLabel": "Exactly like me"
+      },
+      {
+        "key": "LIKEABILITY",
+        "prompt": "How much do you like this robot?",
+        "min": 1,
+        "max": 9,
+        "leftLabel": "Strongly dislike",
+        "rightLabel": "Strongly like"
+      }
+    ]
+  },
+  "functional": {
+    "instructions": "Look at the robot below, then rate it on the following pages. There are no right or wrong answers — we want your honest first impression.",
+    "wordBattery": {
+      "prompt": "Indicate how much you agree that this robot...",
+      "min": -3,
+      "max": 3,
+      "leftLabel": "Strongly Disagree",
+      "rightLabel": "Strongly Agree",
+      "items": [
+        { "key": "NV1 - is unrestricted in its actions.", "label": "...is unrestricted in its actions." },
+        { "key": "NV2 - is unrestricted in its movements.", "label": "...is unrestricted in its movements." },
+        { "key": "NV3 - is unrestricted in its facial expression.", "label": "...is unrestricted in its facial expression." },
+        { "key": "NV4 - is unrestricted in its gestures.", "label": "...is unrestricted in its gestures." },
+        { "key": "PI1 - is able to react to the same environmental stimuli as I do.", "label": "...is able to react to the same environmental stimuli as I do." },
+        { "key": "PI2 - is able to recognize emotions.", "label": "...is able to recognize emotions." },
+        { "key": "PI3 - is able to perceive what I perceive.", "label": "...is able to perceive what I perceive." },
+        { "key": "PI4 - is able to understand my behavior.", "label": "...is able to understand my behavior." },
+        { "key": "TI1 - is able to autonomously navigate in space.", "label": "...is able to autonomously navigate in space." },
+        { "key": "TI2 - is able to move toward me.", "label": "...is able to move toward me." },
+        { "key": "TI3 - is able to touch objects.", "label": "...is able to touch objects." },
+        { "key": "TI4 - is able to carry objects.", "label": "...is able to carry objects." }
+      ]
+    },
+    "differentials": [
+      {
+        "key": "AMBIGUITY",
+        "prompt": "How easy is it to place this robot in a single category (e.g. \"humanoid\", \"vacuum\", \"drone\")?",
+        "min": 1,
+        "max": 9,
+        "leftLabel": "Hard to categorize",
+        "rightLabel": "Easy to categorize",
+        "invert": true,
+        "_note": "Anchor wording inferred from the MUFaSAA paper, which does not print the original. The anchors are shown reversed; invert flips the saved score back, so higher means more ambiguous or more atypical."
+      },
+      {
+        "key": "ATYPICALITY",
+        "prompt": "How typical is this robot's design of other robots in its category?",
+        "min": 1,
+        "max": 9,
+        "leftLabel": "Very atypical",
+        "rightLabel": "Very typical",
+        "invert": true,
+        "_note": "Anchor wording inferred from the MUFaSAA paper, which does not print the original. The anchors are shown reversed; invert flips the saved score back, so higher means more ambiguous or more atypical."
+      }
+    ],
+    "tasks": {
+      "prompt": "List 2-5 tasks or jobs you would expect this robot to be able to do.",
+      "min": 2,
+      "max": 5
+    }
+  }
+}
