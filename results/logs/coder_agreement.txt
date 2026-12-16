@@ -1,0 +1,156 @@
+
+first_pass: 201 robots x 63 features
+================================================================================================
+PER-FEATURE AGREEMENT  (sorted by number of disagreements)
+================================================================================================
+feature                                                       n  disagree   agree%    kappa rater_a_1 rater_b_1    skew
+------------------------------------------------------------------------------------------------
+Black?                                                      201        78    61.2%   0.284        78       138        
+Grey?                                                       201        55    72.6%   0.455        77       102        
+Blue?                                                       201        50    75.1%   0.410        30        78        
+Cameras?                                                    201        43    78.6%   0.549        80        75        
+Sensors?                                                    201        43    78.6%   0.562        92        73        
+White?                                                      201        36    82.1%   0.576       132       150        
+Silver?                                                     201        32    84.1%   0.557        42        52        
+Chest?                                                      201        26    87.1%   0.651       158       146        
+Digital presentation?                                       201        22    89.1%   0.766        73        76        
+Lights?                                                     201        22    89.1%   0.676        48        38        
+Mechanical Embodiment?                                       35        21    40.0%  -0.115         2        19        
+Rubber/silicone exterior?                                   201        19    90.5%   0.531        15        30        
+Buttons?                                                    201        18    91.0%   0.389        15        17        
+number of feet                                              201        17    91.5%   0.815        55        70        
+Exposed motors?                                             201        14    93.0%   0.657        20        26        
+Plastic exterior?                                           201        14    93.0%   0.726       170       172        
+Metal exterior?                                             201        13    93.5%   0.792        34        43        
+number of grippers                                          201        12    94.0%   0.883        83        81        
+Storage?                                                    201        11    94.5%   0.245         4        11        
+Static Face?                                                 35        10    71.4%   0.375        15         7        
+Bipedal?                                                    201         9    95.5%   0.873        41        50     N>F
+Matte Body?                                                  35         9    74.3%   0.237        28        27        
+Green?                                                      201         7    96.5%   0.650         7        14     N>F
+Does it ride on something?                                   35         6    82.9%   0.475         9         5        
+Most Prominent Color                                         35         6    82.9%   0.773        35        35        
+Eye placement (up, raised, center, low, or down?)            35         5    85.7%   0.629         9         7        
+Industry?                                                    35         5    85.7%   0.481        32        27     F>N
+Mouth?                                                       35         5    85.7%   0.364         4         5        
+number of wheels                                             35         5    85.7%   0.665         8        10        
+Distance between eyes (close, middle, far, opposite ends)    35         4    88.6%   0.705         9         7        
+Exposed Wires?                                               35         4    88.6%   0.600         5         7        
+Zoomorphic Embodiment?                                       35         4    88.6%   0.750        14        10     F>N
+High Shoulder-Hip Ratio                                      35         3    91.4%   0.624         6         3     F>N
+High Shoulder-Waist Ratio                                    35         3    91.4%   0.681         7         4     F>N
+Humanoid Embodiment?                                         35         3    91.4%   0.748         9         6     F>N
+Mechanical Face?                                             35         3    91.4%  -0.040         2         1        
+symmetric embodiment?                                        35         3    91.4%   0.767        26        27        
+Ears?                                                        35         2    94.3%   0.720         5         3        
+Eyelashes?                                                   35         2    94.3%   0.000         0         2        
+Eyelids?                                                     35         2    94.3%   0.000         0         2        
+Quadruped?                                                  201         2    99.0%   0.904        10        12        
+Screen Face?                                                 35         2    94.3%   0.639         2         4        
+Toy/doll/child?                                              35         2    94.3%   0.800         5         7        
+number of eyes                                               35         2    94.3%   0.838         8         8        
+Can Move? (moving from A to B)                               35         1    97.1%   0.928        25        26        
+Eyebrows?                                                    35         1    97.1%   0.653         1         2        
+Hair Follicles?                                              35         1    97.1%   0.000         0         1        
+High Waist-Hip Ratio                                         35         1    97.1%   0.873         4         5        
+Low Shoulder-Hip Ratio                                       35         1    97.1%   0.000         0         1        
+Mechanical Hair?                                             35         1    97.1%   0.000         1         0        
+Nose?                                                        35         1    97.1%   0.785         2         3        
+Batteries?                                                  201         0   100.0%     n/a         0         0        
+Cheeks/blush?                                                35         0   100.0%   1.000         1         1        
+Furry?                                                       35         0   100.0%   1.000         1         1        
+Hard Exterior?                                               35         0   100.0%   1.000        34        34        
+Irises?                                                      35         0   100.0%   1.000         2         2        
+Lips?                                                        35         0   100.0%   1.000         1         1        
+Pupils?                                                      35         0   100.0%   1.000         2         2        
+Red eyes?                                                   201         0   100.0%     n/a         0         0        
+Treads?                                                      35         0   100.0%   1.000         1         1        
+mechanical spline lips?                                      35         0   100.0%     n/a         0         0        
+number of arms                                               35         0   100.0%   1.000        14        14        
+number of legs                                               35         0   100.0%   1.000        12        12        
+------------------------------------------------------------------------------------------------
+TOTAL                                                      6023       661    89.0%
+
+12/63 features agree perfectly. n/a kappa = both raters gave every robot the same single label.
+rater_a_1/rater_b_1 = robots each rater marked non-zero. When both are near 0 or near n,
+kappa is unstable and a low value may be a base-rate artifact rather than real disagreement.
+skew = every disagreement runs one direction, which suggests the two raters applied
+different definitions rather than differing robot by robot.
+
+final: 201 robots x 63 features
+================================================================================================
+PER-FEATURE AGREEMENT  (sorted by number of disagreements)
+================================================================================================
+feature                                                       n  disagree   agree%    kappa rater_a_1 rater_b_1    skew
+------------------------------------------------------------------------------------------------
+Cameras?                                                    201         6    97.0%   0.939        86        86        
+Digital presentation?                                       201         5    97.5%   0.948        77        78        
+Grey?                                                       201         3    98.5%   0.970        86        89     N>F
+Plastic exterior?                                           201         3    98.5%   0.942       172       169     F>N
+Sensors?                                                    201         3    98.5%   0.970        97        96        
+Eye placement (up, raised, center, low, or down?)            35         2    94.3%   0.854         9         8        
+Lights?                                                     201         2    99.0%   0.974        52        50        
+Mechanical Face?                                             35         2    94.3%   0.000         2         0        
+Blue?                                                       201         1    99.5%   0.982        32        33        
+Buttons?                                                    201         1    99.5%   0.969        17        18        
+Distance between eyes (close, middle, far, opposite ends)    35         1    97.1%   0.930         9         8        
+Exposed motors?                                             201         1    99.5%   0.977        25        24        
+High Shoulder-Waist Ratio                                    35         1    97.1%   0.906         7         6        
+Matte Body?                                                  35         1    97.1%   0.915        28        27        
+Metal exterior?                                             201         1    99.5%   0.984        38        39        
+Rubber/silicone exterior?                                   201         1    99.5%   0.969        17        18        
+number of eyes                                               35         1    97.1%   0.922         9         8        
+Batteries?                                                  201         0   100.0%     n/a         0         0        
+Bipedal?                                                    201         0   100.0%   1.000        43        43        
+Black?                                                      201         0   100.0%   1.000        90        90        
+Can Move? (moving from A to B)                               35         0   100.0%   1.000        25        25        
+Cheeks/blush?                                                35         0   100.0%   1.000         1         1        
+Chest?                                                      201         0   100.0%   1.000       155       155        
+Does it ride on something?                                   35         0   100.0%   1.000         6         6        
+Ears?                                                        35         0   100.0%   1.000         3         3        
+Exposed Wires?                                               35         0   100.0%   1.000         6         6        
+Eyebrows?                                                    35         0   100.0%   1.000         2         2        
+Eyelashes?                                                   35         0   100.0%     n/a         0         0        
+Eyelids?                                                     35         0   100.0%   1.000         1         1        
+Furry?                                                       35         0   100.0%   1.000         1         1        
+Green?                                                      201         0   100.0%   1.000         9         9        
+Hair Follicles?                                              35         0   100.0%     n/a         0         0        
+Hard Exterior?                                               35         0   100.0%   1.000        34        34        
+High Shoulder-Hip Ratio                                      35         0   100.0%   1.000         6         6        
+High Waist-Hip Ratio                                         35         0   100.0%   1.000         4         4        
+Humanoid Embodiment?                                         35         0   100.0%   1.000         9         9        
+Industry?                                                    35         0   100.0%   1.000        32        32        
+Irises?                                                      35         0   100.0%   1.000         2         2        
+Lips?                                                        35         0   100.0%   1.000         1         1        
+Low Shoulder-Hip Ratio                                       35         0   100.0%     n/a         0         0        
+Mechanical Embodiment?                                       35         0   100.0%   1.000        21        21        
+Mechanical Hair?                                             35         0   100.0%   1.000         1         1        
+Most Prominent Color                                         35         0   100.0%   1.000        35        35        
+Mouth?                                                       35         0   100.0%   1.000         4         4        
+Nose?                                                        35         0   100.0%   1.000         2         2        
+Pupils?                                                      35         0   100.0%   1.000         2         2        
+Quadruped?                                                  201         0   100.0%   1.000        11        11        
+Red eyes?                                                   201         0   100.0%     n/a         0         0        
+Screen Face?                                                 35         0   100.0%   1.000         2         2        
+Silver?                                                     201         0   100.0%   1.000        52        52        
+Static Face?                                                 35         0   100.0%   1.000        14        14        
+Storage?                                                    201         0   100.0%   1.000         8         8        
+Toy/doll/child?                                              35         0   100.0%   1.000         5         5        
+Treads?                                                      35         0   100.0%   1.000         1         1        
+White?                                                      201         0   100.0%   1.000       129       129        
+Zoomorphic Embodiment?                                       35         0   100.0%   1.000        14        14        
+mechanical spline lips?                                      35         0   100.0%     n/a         0         0        
+number of arms                                               35         0   100.0%   1.000        14        14        
+number of feet                                              201         0   100.0%   1.000        57        57        
+number of grippers                                          201         0   100.0%   1.000        86        86        
+number of legs                                               35         0   100.0%   1.000        12        12        
+number of wheels                                             35         0   100.0%   1.000         7         7        
+symmetric embodiment?                                        35         0   100.0%   1.000        27        27        
+------------------------------------------------------------------------------------------------
+TOTAL                                                      6023        35    99.4%
+
+46/63 features agree perfectly. n/a kappa = both raters gave every robot the same single label.
+rater_a_1/rater_b_1 = robots each rater marked non-zero. When both are near 0 or near n,
+kappa is unstable and a low value may be a base-rate artifact rather than real disagreement.
+skew = every disagreement runs one direction, which suggests the two raters applied
+different definitions rather than differing robot by robot.

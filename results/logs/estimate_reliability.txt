@@ -1,0 +1,26 @@
+Loaded 2964 page(s) from 248 participant(s), 201 unique robot(s).
+
+=== Split-half inter-rater reliability (pl, 200 splits requested, split_ratio=0.5, min_matches=2) ===
+95% CI is the empirical [2.5, 97.5] percentile range across the random splits (not a parametric interval on the mean) — it reflects how much the reliability estimate itself varies depending on which participants land in which half.
+
+=== anthropomorphism ===  (n splits=200, mean n robots compared=201.0)
+  Pearson r:   mean=0.909  SD=0.010  95% CI=[0.887, 0.926]   SB-corrected=0.952  95% CI=[0.940, 0.961]
+  Spearman ρ:  mean=0.913  SD=0.009  95% CI=[0.895, 0.931]   SB-corrected=0.954  95% CI=[0.945, 0.964]
+
+=== zoomorphism ===  (n splits=200, mean n robots compared=201.0)
+  Pearson r:   mean=0.845  SD=0.016  95% CI=[0.814, 0.873]   SB-corrected=0.916  95% CI=[0.897, 0.932]
+  Spearman ρ:  mean=0.817  SD=0.020  95% CI=[0.780, 0.854]   SB-corrected=0.899  95% CI=[0.877, 0.921]
+
+=== mechanomorphism ===  (n splits=200, mean n robots compared=201.0)
+  Pearson r:   mean=0.832  SD=0.016  95% CI=[0.802, 0.863]   SB-corrected=0.908  95% CI=[0.890, 0.926]
+  Spearman ρ:  mean=0.749  SD=0.023  95% CI=[0.701, 0.796]   SB-corrected=0.857  95% CI=[0.824, 0.886]
+
+=== robomorphism ===  (n splits=200, mean n robots compared=201.0)
+  Pearson r:   mean=0.863  SD=0.014  95% CI=[0.836, 0.889]   SB-corrected=0.927  95% CI=[0.911, 0.941]
+  Spearman ρ:  mean=0.846  SD=0.016  95% CI=[0.817, 0.873]   SB-corrected=0.917  95% CI=[0.900, 0.932]
+
+SB = Spearman-Brown-corrected estimate of full (double-participant) sample reliability: 2r/(1+r). This is the more representative number for how reliable your published bt/pl_ratings.csv actually is.
+
+Wrote results/reliability_pl.csv
+
+Saved to results/figures/reliability.png

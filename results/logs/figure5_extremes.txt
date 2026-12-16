@@ -1,0 +1,16 @@
+Excluded 1: nadine
+200 eligible robots (robomorphism, min_matches=2)
+Sampling 4 from each 10% pool of 20, seed 48
+
+Least robot-like  (pool [0.0, 28.0]):
+    Babyloid                    6.4
+    Pleo                       13.5
+    Kaspar                     16.7
+    Cobalt                     24.6
+Most robot-like  (pool [84.9, 100.0]):
+    LYNX                       93.2
+    Ami                        90.6
+    Qrio                       90.5
+    REEM-B                     85.4
+
+Saved to results/figures/extremes_robomorphism_gallery.png and extremes_robomorphism_gallery.pdf

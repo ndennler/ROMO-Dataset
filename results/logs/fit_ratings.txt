@@ -1,0 +1,7 @@
+Loaded 2964 spectrum page submission(s).
+anthropomorphism: fit from 3715 ranking event(s)
+zoomorphism: fit from 3730 ranking event(s)
+mechanomorphism: fit from 3670 ranking event(s)
+robomorphism: fit from 3705 ranking event(s)
+Processed 14820 ranking event(s) across 201 unique robot(s).
+Wrote Plackett-Luce ratings for 201 robot(s) to data/pl_ratings.csv

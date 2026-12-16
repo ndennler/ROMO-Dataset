@@ -1,0 +1,74 @@
+study,variable,level,value
+ranking,participants,with demographics,241.0
+ranking,age,"implausible, excluded",0.0
+ranking,age,min,19.0
+ranking,age,median,30.0
+ranking,age,max,75.0
+ranking,age band,18-24,51.0
+ranking,age band,25-34,109.0
+ranking,age band,35-44,45.0
+ranking,age band,45-54,23.0
+ranking,age band,55-64,10.0
+ranking,age band,65+,3.0
+ranking,gender (select all),woman,121.0
+ranking,gender (select all),man,118.0
+ranking,gender (select all),self-describe,3.0
+ranking,gender (select all),non-binary,2.0
+ranking,gender (select all),prefer-not-to-say,1.0
+ranking,education,bachelor,132.0
+ranking,education,master,55.0
+ranking,education,high-school or less,42.0
+ranking,education,doctoral,12.0
+ranking,robot familiarity item 1 (1-7),mean,5.83
+ranking,robot familiarity item 1 (1-7),sd,1.04
+ranking,robot familiarity item 2 (1-7),mean,3.5
+ranking,robot familiarity item 2 (1-7),sd,1.91
+ranking,robot familiarity item 3 (1-7),mean,3.09
+ranking,robot familiarity item 3 (1-7),sd,1.96
+ranking,robot familiarity item 4 (1-7),mean,1.83
+ranking,robot familiarity item 4 (1-7),sd,1.46
+ranking,robot familiarity item 5 (1-7),mean,2.11
+ranking,robot familiarity item 5 (1-7),sd,1.65
+ranking,robot familiarity item 6 (1-7),mean,2.36
+ranking,robot familiarity item 6 (1-7),sd,1.75
+ranking,robot familiarity item 7 (1-7),mean,2.3
+ranking,robot familiarity item 7 (1-7),sd,1.71
+ranking,robot familiarity item 8 (1-7),mean,2.71
+ranking,robot familiarity item 8 (1-7),sd,1.79
+perception,participants,with demographics,878.0
+perception,age,"implausible, excluded",2.0
+perception,age,min,18.0
+perception,age,median,30.0
+perception,age,max,78.0
+perception,age band,18-24,199.0
+perception,age band,25-34,373.0
+perception,age band,35-44,166.0
+perception,age band,45-54,70.0
+perception,age band,55-64,46.0
+perception,age band,65+,22.0
+perception,gender (select all),man,484.0
+perception,gender (select all),woman,388.0
+perception,gender (select all),non-binary,5.0
+perception,gender (select all),prefer-not-to-say,5.0
+perception,gender (select all),no answer,3.0
+perception,gender (select all),self-describe,3.0
+perception,education,bachelor,458.0
+perception,education,high-school or less,207.0
+perception,education,master,179.0
+perception,education,doctoral,34.0
+perception,robot familiarity item 1 (1-7),mean,5.72
+perception,robot familiarity item 1 (1-7),sd,1.33
+perception,robot familiarity item 2 (1-7),mean,3.17
+perception,robot familiarity item 2 (1-7),sd,1.86
+perception,robot familiarity item 3 (1-7),mean,3.29
+perception,robot familiarity item 3 (1-7),sd,2.05
+perception,robot familiarity item 4 (1-7),mean,1.86
+perception,robot familiarity item 4 (1-7),sd,1.48
+perception,robot familiarity item 5 (1-7),mean,2.11
+perception,robot familiarity item 5 (1-7),sd,1.7
+perception,robot familiarity item 6 (1-7),mean,2.32
+perception,robot familiarity item 6 (1-7),sd,1.78
+perception,robot familiarity item 7 (1-7),mean,2.15
+perception,robot familiarity item 7 (1-7),sd,1.66
+perception,robot familiarity item 8 (1-7),mean,2.73
+perception,robot familiarity item 8 (1-7),sd,1.95

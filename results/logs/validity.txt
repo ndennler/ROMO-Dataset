@@ -1,0 +1,3 @@
+Human-likeness vs. ABOT: skipped, data not downloaded
+Animal-likeness vs. Loeffler et al.: skipped, data not downloaded
+Machine- and robot-likeness: skipped, MUFaSAA not downloaded

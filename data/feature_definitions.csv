@@ -1,0 +1,24 @@
+feature,definition
+Chest?,1 if the robot appears to have a chest region/plate on its body
+Metal exterior?,1 if the robot appears to have any visble metal part
+Rubber/silicone exterior?,1 if the robot appears to have any visble rubber/silicone part
+Plastic exterior?,1 if the robot appears to have any visble plastic part
+Bipedal?,1 if the robot appears to move on two legs
+Quadruped?,1 if the robot appears to move on four legs
+number of feet,0+ number of foot-shaped appendages
+number of grippers,0+ number of gripper/claw-like end effectors
+Exposed motors?,1 if motors/actuators appear to be visibly exposed
+Digital presentation?,"1 if the robot appears to have any digital surface (e.g. screen, display)"
+Sensors?,"1 if the robot appears to have visible sensors (e.g., cameras, lidar)"
+Cameras?,1 if the robot appears to have one or more visible camera lenses
+Batteries?,1 if the robot appears to have a visible battery
+Red eyes?,1 if the robot's eyes are predominantly red
+Storage?,"1 if the robot appears to have a visible storage compartment/bin (e.g., for holding items)"
+Lights?,"1 if the robot appears to have visible lights (LEDs, indicator lights, etc.)"
+Buttons?,1 if the robot appears to have visible physical buttons
+Grey?,1 if the robot appears to have any grey body part
+Green?,1 if the robot appears to have any green body part
+Silver?,1 if the robot appears to have any silver body part
+Black?,1 if the robot appears to have any black body part
+White?,1 if the robot appears to have any white body part
+Blue?,1 if the robot appears to have any blue body part

@@ -1,0 +1,7 @@
+Geminoid DK    0.0
+Kiwi          24.6
+UR            45.1
+Moxie         56.9
+Kirobo        65.3
+Kobian        82.2
+Toro         100.0

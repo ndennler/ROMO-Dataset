@@ -1,0 +1,59 @@
+Matched robots: 201  (ratings = PL, min_matches per scale = 2, source = RobotAverages.csv)
+
+=== Human-likeness vs. MUFaSAA ratings ===
+                  rating    Pearson r    p_corr.   Spearman rho
+   Nonverbal Interaction        +.69***      0.000          +0.67
+              Perception        +.69***      0.000          +0.69
+     Tactile Interaction        +.60***      0.000          +0.66
+             Social Role        +.51***      0.000          +0.50
+              Competence        +.35***      0.000          +0.36
+                  Warmth        +.26***      0.000          +0.25
+              Discomfort        +.24**       0.001          +0.22
+               Masculine        +.19*        0.012          +0.18
+                Feminine        +.16*        0.033          -0.03
+             Likeability        -.12         0.091          -0.08
+
+=== Animal-likeness vs. MUFaSAA ratings ===
+                  rating    Pearson r    p_corr.   Spearman rho
+             Social Role        -.41***      0.000          -0.44
+              Competence        -.34***      0.000          -0.34
+     Tactile Interaction        -.31***      0.000          -0.40
+              Perception        -.28***      0.000          -0.27
+   Nonverbal Interaction        -.27***      0.000          -0.31
+                  Warmth        +.22**       0.003          +0.19
+               Masculine        -.20**       0.006          -0.23
+              Discomfort        -.12         0.101          -0.13
+             Likeability        +.11         0.113          +0.10
+                Feminine        +.02         0.747          +0.21
+
+=== Machine-likeness vs. MUFaSAA ratings ===
+                  rating    Pearson r    p_corr.   Spearman rho
+                  Warmth        -.44***      0.000          -0.39
+              Competence        +.40***      0.000          +0.36
+                Feminine        -.30***      0.000          -0.24
+               Masculine        +.23**       0.001          +0.26
+     Tactile Interaction        +.21**       0.005          +0.20
+             Likeability        +.16*        0.033          +0.11
+   Nonverbal Interaction        -.16*        0.033          -0.10
+             Social Role        +.13         0.083          +0.18
+              Perception        -.12         0.091          -0.07
+              Discomfort        -.03         0.683          -0.02
+
+=== Robot-likeness vs. MUFaSAA ratings ===
+                  rating    Pearson r    p_corr.   Spearman rho
+     Tactile Interaction        +.52***      0.000          +0.60
+              Competence        +.50***      0.000          +0.47
+               Masculine        +.33***      0.000          +0.38
+             Social Role        +.31***      0.000          +0.38
+              Perception        +.29***      0.000          +0.35
+                Feminine        -.24**       0.001          -0.24
+   Nonverbal Interaction        +.23**       0.001          +0.34
+             Likeability        +.19*        0.011          +0.14
+                  Warmth        -.14         0.067          -0.10
+              Discomfort        +.06         0.450          +0.12
+
+
+* p_corr < .05    ** p_corr < .01    *** p_corr < .001
+  p_corr. = Pearson p, Benjamini-Hochberg corrected across all 40 cells.
+
+Saved to results/figures/attribute_correlations.png and results/figures/attribute_correlations.pdf

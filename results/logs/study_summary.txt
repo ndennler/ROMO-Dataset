@@ -1,0 +1,86 @@
+Ranking study
+  participants              248
+  ranking pages             2964
+  robots                    201
+  mean rankings per robot   22.1 per axis
+  pages containing a tie    21 (0.7%)
+Perception study
+  participants with ratings 886
+  robots                    35
+  median time on ratings    3.9 min
+
+Demographics (totals only)
+     study                       variable                 level  value
+   ranking                   participants     with demographics 241.00
+   ranking                            age implausible, excluded   0.00
+   ranking                            age                   min  19.00
+   ranking                            age                median  30.00
+   ranking                            age                   max  75.00
+   ranking                       age band                 18-24  51.00
+   ranking                       age band                 25-34 109.00
+   ranking                       age band                 35-44  45.00
+   ranking                       age band                 45-54  23.00
+   ranking                       age band                 55-64  10.00
+   ranking                       age band                   65+   3.00
+   ranking            gender (select all)                 woman 121.00
+   ranking            gender (select all)                   man 118.00
+   ranking            gender (select all)         self-describe   3.00
+   ranking            gender (select all)            non-binary   2.00
+   ranking            gender (select all)     prefer-not-to-say   1.00
+   ranking                      education              bachelor 132.00
+   ranking                      education                master  55.00
+   ranking                      education   high-school or less  42.00
+   ranking                      education              doctoral  12.00
+   ranking robot familiarity item 1 (1-7)                  mean   5.83
+   ranking robot familiarity item 1 (1-7)                    sd   1.04
+   ranking robot familiarity item 2 (1-7)                  mean   3.50
+   ranking robot familiarity item 2 (1-7)                    sd   1.91
+   ranking robot familiarity item 3 (1-7)                  mean   3.09
+   ranking robot familiarity item 3 (1-7)                    sd   1.96
+   ranking robot familiarity item 4 (1-7)                  mean   1.83
+   ranking robot familiarity item 4 (1-7)                    sd   1.46
+   ranking robot familiarity item 5 (1-7)                  mean   2.11
+   ranking robot familiarity item 5 (1-7)                    sd   1.65
+   ranking robot familiarity item 6 (1-7)                  mean   2.36
+   ranking robot familiarity item 6 (1-7)                    sd   1.75
+   ranking robot familiarity item 7 (1-7)                  mean   2.30
+   ranking robot familiarity item 7 (1-7)                    sd   1.71
+   ranking robot familiarity item 8 (1-7)                  mean   2.71
+   ranking robot familiarity item 8 (1-7)                    sd   1.79
+perception                   participants     with demographics 878.00
+perception                            age implausible, excluded   2.00
+perception                            age                   min  18.00
+perception                            age                median  30.00
+perception                            age                   max  78.00
+perception                       age band                 18-24 199.00
+perception                       age band                 25-34 373.00
+perception                       age band                 35-44 166.00
+perception                       age band                 45-54  70.00
+perception                       age band                 55-64  46.00
+perception                       age band                   65+  22.00
+perception            gender (select all)                   man 484.00
+perception            gender (select all)                 woman 388.00
+perception            gender (select all)            non-binary   5.00
+perception            gender (select all)     prefer-not-to-say   5.00
+perception            gender (select all)             no answer   3.00
+perception            gender (select all)         self-describe   3.00
+perception                      education              bachelor 458.00
+perception                      education   high-school or less 207.00
+perception                      education                master 179.00
+perception                      education              doctoral  34.00
+perception robot familiarity item 1 (1-7)                  mean   5.72
+perception robot familiarity item 1 (1-7)                    sd   1.33
+perception robot familiarity item 2 (1-7)                  mean   3.17
+perception robot familiarity item 2 (1-7)                    sd   1.86
+perception robot familiarity item 3 (1-7)                  mean   3.29
+perception robot familiarity item 3 (1-7)                    sd   2.05
+perception robot familiarity item 4 (1-7)                  mean   1.86
+perception robot familiarity item 4 (1-7)                    sd   1.48
+perception robot familiarity item 5 (1-7)                  mean   2.11
+perception robot familiarity item 5 (1-7)                    sd   1.70
+perception robot familiarity item 6 (1-7)                  mean   2.32
+perception robot familiarity item 6 (1-7)                    sd   1.78
+perception robot familiarity item 7 (1-7)                  mean   2.15
+perception robot familiarity item 7 (1-7)                    sd   1.66
+perception robot familiarity item 8 (1-7)                  mean   2.73
+perception robot familiarity item 8 (1-7)                    sd   1.95

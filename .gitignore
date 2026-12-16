@@ -1,0 +1,5 @@
+# Other projects' data, and tables built from it
+data/external/*
+!data/external/README.md
+data/combined/
+__pycache__/

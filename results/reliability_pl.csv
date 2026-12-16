@@ -1,0 +1,5 @@
+scale,model,n_splits,mean_n_robots,mean_pearson_r,sd_pearson_r,ci_low_pearson_r,ci_high_pearson_r,sb_pearson_r,sb_ci_low_pearson_r,sb_ci_high_pearson_r,mean_spearman_rho,sd_spearman_rho,ci_low_spearman_rho,ci_high_spearman_rho,sb_spearman_rho,sb_ci_low_spearman_rho,sb_ci_high_spearman_rho
+anthropomorphism,pl,200,201.0,0.9086,0.0097,0.8871,0.9256,0.9521,0.9402,0.9614,0.9127,0.0087,0.8954,0.9312,0.9544,0.9448,0.9644
+zoomorphism,pl,200,201.0,0.8453,0.0163,0.8137,0.8735,0.9162,0.8973,0.9325,0.8172,0.0202,0.7803,0.8544,0.8994,0.8766,0.9215
+mechanomorphism,pl,200,201.0,0.8322,0.0155,0.8018,0.8625,0.9084,0.8900,0.9262,0.7492,0.0225,0.7008,0.7955,0.8566,0.8241,0.8861
+robomorphism,pl,200,201.0,0.8634,0.0139,0.8361,0.8890,0.9267,0.9107,0.9412,0.8460,0.0157,0.8174,0.8728,0.9166,0.8995,0.9321

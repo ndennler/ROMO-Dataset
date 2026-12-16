@@ -1,0 +1,12 @@
+Robots included: 201  (ratings = PL, min_matches = 2)
+
+                            Human-likeness         Animal-likeness        Machine-likeness
+------------------------------------------------------------------------------------------
+   Animal-likeness  r=-.52*** rho=-.51                                                
+  Machine-likeness  r=-.20**  rho=-.08  r=-.16*   rho=-.09                        
+    Robot-likeness  r=+.31*** rho=+.48  r=-.16*   rho=-.14  r=+.70*** rho=+.60
+
+* p_corr < .05    ** p_corr < .01    *** p_corr < .001
+  p_corr. = Pearson p, Benjamini-Hochberg corrected across all 6 pairs.
+
+Saved to results/figures/pairwise_correlations.png and results/figures/pairwise_correlations.pdf

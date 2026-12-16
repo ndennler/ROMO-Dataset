@@ -1,0 +1,110 @@
+Matched robots: 201  (ratings = PL rating, min_matches = 2)
+
+Feature                                       Test               Stat        p   q (FDR)    Effect
+----------------------------------------------------------------------------------------------------
+Hard Exterior?                                Welch t           15.05   0.0000    0.0000     +46.2 *
+High Shoulder-Waist Ratio                     Welch t            8.29   0.0000    0.0000     +21.8 *
+number of grippers                            Spearman           0.45   0.0000    0.0000      +0.5 *
+Humanoid Embodiment?                          Welch t            7.18   0.0000    0.0000     +20.0 *
+Can Move? (moving from A to B)                Welch t            7.63   0.0000    0.0000     +25.0 *
+number of arms                                Spearman           0.45   0.0000    0.0000      +0.4 *
+High Waist-Hip Ratio                          Welch t            7.50   0.0000    0.0000     +19.2 *
+Height (cm)                                   Spearman           0.47   0.0000    0.0000      +0.5 *
+Furry?                                        Welch t          -15.65   0.0000    0.0000     -47.8 *
+number of wheels                              Spearman           0.38   0.0000    0.0000      +0.4 *
+Rubber/silicone exterior?                     Welch t           -8.34   0.0000    0.0000     -35.3 *
+Chest?                                        Welch t            5.72   0.0000    0.0000     +16.5 *
+Plastic exterior?                             Welch t            6.75   0.0000    0.0000     +33.1 *
+Sensors?                                      Welch t            5.34   0.0000    0.0000     +15.4 *
+Matte Body?                                   Welch t           -5.17   0.0000    0.0000     -15.9 *
+Mechanical Embodiment?                        Welch t            4.90   0.0000    0.0000     +16.6 *
+Weight (kg)                                   Spearman           0.40   0.0000    0.0000      +0.4 *
+Hair Follicles?                               Welch t           -7.25   0.0000    0.0000     -39.2 *
+Cameras?                                      Welch t            4.37   0.0000    0.0001     +12.6 *
+Zoomorphic Embodiment?                        Welch t           -4.54   0.0000    0.0001     -17.2 *
+White?                                        Welch t            4.29   0.0000    0.0001     +14.8 *
+Metal exterior?                               Welch t            4.15   0.0001    0.0003     +13.8 *
+Exposed motors?                               Welch t            4.34   0.0001    0.0003     +16.2 *
+Most Prominent Color                          Kruskal-Wallis    43.83   0.0001    0.0003       n/a *
+Silver?                                       Welch t            3.96   0.0001    0.0004     +12.8 *
+Exposed Wires?                                Welch t            4.08   0.0002    0.0004     +14.1 *
+Lips?                                         Welch t           -4.06   0.0003    0.0007     -20.5 *
+High Shoulder-Hip Ratio                       Welch t            4.02   0.0006    0.0013     +16.5 *
+Eyelids?                                      Welch t           -3.63   0.0006    0.0013     -15.0 *
+Eyelashes?                                    Welch t           -3.93   0.0007    0.0016     -23.8 *
+Grey?                                         Welch t            3.26   0.0013    0.0027      +9.9 *
+Cheeks/blush?                                 Welch t           -3.44   0.0014    0.0029     -17.5 *
+Ears?                                         Welch t           -3.19   0.0021    0.0042     -12.0 *
+Irises?                                       Welch t           -2.84   0.0056    0.0107     -10.7 *
+Lights?                                       Welch t            2.38   0.0191    0.0355      +7.3 *
+Nose?                                         Welch t           -2.37   0.0203    0.0367      -9.1 *
+Digital presentation?                         Welch t            2.06   0.0411    0.0722      +6.1  
+Mouth?                                        Welch t           -1.88   0.0615    0.1053      -6.0  
+Eye placement (up, raised, center, low, or down?) Kruskal-Wallis     8.44   0.0766    0.1270       n/a  
+Distance between eyes (close, middle, far, opposite ends) Kruskal-Wallis     8.39   0.0782    0.1270       n/a  
+number of eyes                                Spearman           0.12   0.0828    0.1313      +0.1  
+Eyebrows?                                     Welch t           -1.71   0.0920    0.1424      -7.1  
+Bipedal?                                      Welch t            1.69   0.0963    0.1444      +7.2  
+Toy/doll/child?                               Welch t           -1.67   0.0978    0.1444      -5.7  
+Mechanical Face?                              Welch t            1.68   0.1020    0.1474      +6.6  
+Low Shoulder-Hip Ratio                        Welch t           -1.46   0.1493    0.2109      -5.1  
+Industry?                                     Welch t            1.25   0.2158    0.2984      +4.7  
+Screen Face?                                  Welch t            1.23   0.2205    0.2986      +3.8  
+Year                                          Spearman          -0.09   0.2741    0.3636      -0.1  
+Black?                                        Welch t            1.07   0.2877    0.3668      +3.2  
+Quadruped?                                    Welch t           -1.11   0.2878    0.3668      -6.5  
+Country of Origin                             Kruskal-Wallis    16.25   0.2984    0.3730       n/a  
+Buttons?                                      Welch t            0.95   0.3524    0.4322      +4.2  
+Mechanical Hair?                              Welch t            0.79   0.4425    0.5326      +4.6  
+number of feet                                Spearman           0.04   0.5338    0.6308      +0.0  
+Green?                                        Welch t           -0.53   0.6113    0.7080      -4.7  
+Does it ride on something?                    Welch t            0.48   0.6287    0.7080      +1.5  
+Treads?                                       Welch t            0.51   0.6317    0.7080      +3.8  
+number of legs                                Spearman           0.01   0.8448    0.9078      +0.0  
+mechanical spline lips?                       Welch t            0.20   0.8507    0.9078      +1.7  
+Pupils?                                       Welch t            0.19   0.8519    0.9078      +0.6  
+Storage?                                      Welch t            0.16   0.8790    0.9215      +1.2  
+Static Face?                                  Welch t            0.10   0.9174    0.9465      +0.3  
+symmetric embodiment?                         Welch t            0.08   0.9356    0.9502      +0.4  
+Blue?                                         Welch t           -0.04   0.9682    0.9682      -0.2  
+
+36 feature(s) significant at FDR q < 0.05:
+  Hard Exterior?: mean PL rating 18.2 (absent) vs 64.4 (present), Δ=+46.2
+  High Shoulder-Waist Ratio: mean PL rating 55.6 (absent) vs 77.4 (present), Δ=+21.8
+  number of grippers: ρ=+0.453
+  Humanoid Embodiment?: mean PL rating 47.9 (absent) vs 67.9 (present), Δ=+20.0
+  Can Move? (moving from A to B): mean PL rating 42.1 (absent) vs 67.0 (present), Δ=+25.0
+  number of arms: ρ=+0.446
+  High Waist-Hip Ratio: mean PL rating 57.3 (absent) vs 76.4 (present), Δ=+19.2
+  Height (cm): ρ=+0.470
+  Furry?: mean PL rating 61.9 (absent) vs 14.0 (present), Δ=-47.8
+  number of wheels: ρ=+0.383
+  Rubber/silicone exterior?: mean PL rating 63.0 (absent) vs 27.7 (present), Δ=-35.3
+  Chest?: mean PL rating 47.1 (absent) vs 63.6 (present), Δ=+16.5
+  Plastic exterior?: mean PL rating 31.5 (absent) vs 64.6 (present), Δ=+33.1
+  Sensors?: mean PL rating 52.3 (absent) vs 67.7 (present), Δ=+15.4
+  Matte Body?: mean PL rating 66.3 (absent) vs 50.4 (present), Δ=-15.9
+  Mechanical Embodiment?: mean PL rating 49.2 (absent) vs 65.8 (present), Δ=+16.6
+  Weight (kg): ρ=+0.402
+  Hair Follicles?: mean PL rating 62.1 (absent) vs 23.0 (present), Δ=-39.2
+  Cameras?: mean PL rating 54.6 (absent) vs 67.2 (present), Δ=+12.6
+  Zoomorphic Embodiment?: mean PL rating 63.6 (absent) vs 46.4 (present), Δ=-17.2
+  White?: mean PL rating 50.4 (absent) vs 65.1 (present), Δ=+14.8
+  Metal exterior?: mean PL rating 57.2 (absent) vs 70.9 (present), Δ=+13.8
+  Exposed motors?: mean PL rating 57.8 (absent) vs 74.0 (present), Δ=+16.2
+  Most Prominent Color: groups differ (Kruskal-Wallis)
+  Silver?: mean PL rating 56.5 (absent) vs 69.3 (present), Δ=+12.8
+  Exposed Wires?: mean PL rating 57.8 (absent) vs 71.9 (present), Δ=+14.1
+  Lips?: mean PL rating 62.6 (absent) vs 42.1 (present), Δ=-20.5
+  High Shoulder-Hip Ratio: mean PL rating 58.4 (absent) vs 74.9 (present), Δ=+16.5
+  Eyelids?: mean PL rating 63.5 (absent) vs 48.5 (present), Δ=-15.0
+  Eyelashes?: mean PL rating 62.2 (absent) vs 38.4 (present), Δ=-23.8
+  Grey?: mean PL rating 55.5 (absent) vs 65.3 (present), Δ=+9.9
+  Cheeks/blush?: mean PL rating 62.6 (absent) vs 45.1 (present), Δ=-17.5
+  Ears?: mean PL rating 62.7 (absent) vs 50.7 (present), Δ=-12.0
+  Irises?: mean PL rating 62.9 (absent) vs 52.2 (present), Δ=-10.7
+  Lights?: mean PL rating 58.0 (absent) vs 65.3 (present), Δ=+7.3
+  Nose?: mean PL rating 62.2 (absent) vs 53.1 (present), Δ=-9.1
+
+Plotted 30/36 significant features. Not plotted (rank-based, different scale): number of grippers [Spearman], number of arms [Spearman], Height (cm) [Spearman], number of wheels [Spearman], Weight (kg) [Spearman], Most Prominent Color [Kruskal-Wallis]
+Saved to results/figures/robomorphism_features.png, robomorphism_features.pdf and robomorphism_features_table.md (65 features, 36 significant)
