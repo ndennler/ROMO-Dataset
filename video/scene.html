@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<!-- The methodology video. make_video.py calls render(t) for each frame. -->
+<html lang="en">
+<meta charset="utf-8">
+<style>
+@font-face { font-family: Atkinson; font-weight: 400; src: url("../docs/fonts/atkinson-400-normal.woff2"); }
+@font-face { font-family: Atkinson; font-weight: 700; src: url("../docs/fonts/atkinson-700-normal.woff2"); }
+* { box-sizing: border-box; margin: 0; }
+body { width: 1280px; height: 720px; overflow: hidden; background: #fff; color: #1f1a1c; font: 23px/1.4 Atkinson; }
+#caption { position: absolute; left: 60px; right: 60px; top: 24px; text-align: center; }
+#caption h1 { font-size: 34px; line-height: 1.25; }
+#caption p { color: #574e52; margin-top: 4px; }
+.scene { position: absolute; inset: 0; }
+#footage { position: absolute; left: 230px; top: 122px; width: 820px; height: 590px; border: 1px solid #ddd3d6; border-radius: 10px; object-fit: cover; object-position: top; }
+.robot { position: absolute; width: 170px; text-align: center; transform-origin: center; }
+.robot img { display: block; width: 100%; height: 150px; object-fit: contain; object-position: bottom; }
+.robot b { display: block; font-size: 26px; font-weight: 400; margin-top: 4px; white-space: nowrap; }
+.slot { position: absolute; width: 160px; height: 136px; top: 438px; border-radius: 8px; border: 1.5px solid #ddd3d6; text-align: center; }
+.slot img { width: 106px; height: 93px; margin-top: 8px; object-fit: contain; object-position: bottom; opacity: .16; }
+.slot span { position: absolute; left: -20px; right: -20px; top: -29px; font-size: 18px; color: #574e52; }
+.kept { position: absolute; width: 160px; top: 578px; text-align: center; font-size: 25px; font-weight: 700; color: #d6336c; }
+.bar { position: absolute; width: 90px; background: #ff91af; border-radius: 5px 5px 0 0; }
+.percent { position: absolute; width: 170px; text-align: center; font-size: 22px; }
+.equation { position: absolute; left: 0; right: 0; text-align: center; font-size: 34px; }
+@font-face { font-family: Math; src: local("STIX Two Math"), local("STIXTwoMath-Regular"), local("STIXTwoMath"); }
+math { font-family: Math, math; font-size: 1.1em; }
+.key { font-size: 20px; color: #574e52; }
+span.key { margin-left: 44px; vertical-align: middle; }
+p.key { margin-top: 12px; }
+.theta { position: absolute; left: 0; right: 0; top: 100%; font-size: 25px; line-height: 1.2; color: #857a7f; white-space: nowrap; }
+.note { position: absolute; font-size: 20px; text-align: center; color: #574e52; }
+canvas { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; }
+svg.scene { width: 1280px; height: 720px; font: 21px Atkinson; fill: #1f1a1c; }
+.pink { color: #d6336c; }
+</style>
+<body>
+<svg class="scene" id="hidden" viewBox="0 0 1280 720"></svg>
+<div class="scene" id="s1"><img id="footage"></div>
+<div class="scene" id="s2">
+  <div id="slots"></div><div id="bars"></div><div id="robots"></div>
+  <div class="equation" id="eq1" style="top:617px;font-size:25px">
+    <math displaystyle="true"><mi>P</mi><mo stretchy="false">(</mo><msub><mi>R</mi><mi>i</mi></msub><mo stretchy="false" lspace=".28em" rspace=".28em">∣</mo><mi>Q</mi><mo separator="true" lspace="0" rspace=".17em">,</mo><mi>θ</mi><mo stretchy="false">)</mo><mo>=</mo>
+      <mfrac><msup><mi>e</mi><msub><mi>θ</mi><mi>i</mi></msub></msup><mrow><msub><mo largeop="false">∑</mo><mrow><msub><mi>R</mi><mi>j</mi></msub><mo>∈</mo><mi>Q</mi></mrow></msub><mspace width=".1em"/><msup><mi>e</mi><msub><mi>θ</mi><mi>j</mi></msub></msup></mrow></mfrac></math>
+    <span class="key"><math><msub><mi>θ</mi><mi>i</mi></msub></math> = robot <math><mi>i</mi></math>’s hidden score &emsp; <math><mi>Q</mi></math> = the robots left</span>
+  </div>
+  <div class="equation" id="eq2" style="top:243px">
+    <math display="block"><mi>P</mi><mo stretchy="false">(</mo><mover accent="true"><mi>Q</mi><mo stretchy="false">~</mo></mover><mo stretchy="false" lspace=".28em" rspace=".28em">∣</mo><mi>Q</mi><mo separator="true" lspace="0" rspace=".17em">,</mo><mi>θ</mi><mo stretchy="false">)</mo><mo>=</mo>
+      <munderover><mo>∏</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mn>6</mn></munderover><mi>P</mi><mo stretchy="false">(</mo><msub><mi>R</mi><mi>i</mi></msub><mo stretchy="false" lspace=".28em" rspace=".28em">∣</mo><msub><mi>Q</mi><mi>i</mi></msub><mo separator="true" lspace="0" rspace=".17em">,</mo><mi>θ</mi><mo stretchy="false">)</mo></math>
+    <p class="key"><math><mover accent="true"><mi>Q</mi><mo stretchy="false">~</mo></mover></math> = the observed ranking &emsp; <math><msub><mi>R</mi><mi>i</mi></msub></math> = the <math><mi>i</mi></math>th pick &emsp; <math><msub><mi>Q</mi><mi>i</mi></msub></math> = the robots left at that pick</p>
+  </div>
+  <div class="equation" id="product" style="top:165px;font-size:28px"></div>
+</div>
+<div class="scene" id="s3">
+  <canvas id="canvas" width="1920" height="1080"></canvas>
+  <div class="equation" id="eq3" style="top:117px;font-size:30px">
+    <math display="block"><msup><mi>θ</mi><mo>*</mo></msup><mo>=</mo><munder><mrow><mi>arg</mi><mspace width=".17em"/><mi>min</mi></mrow><mi>θ</mi></munder><mspace width=".25em"/>
+      <mrow id="term1"><munder><mo>∑</mo><mrow><mo stretchy="false">(</mo><mi>Q</mi><mo separator="true" lspace="0" rspace=".17em">,</mo><mover accent="true"><mi>Q</mi><mo stretchy="false">~</mo></mover><mo stretchy="false">)</mo><mo>∈</mo><mi>𝒟</mi></mrow></munder><mo form="prefix" lspace="0" rspace=".06em">−</mo><mi>log</mi><mspace width=".17em"/><mi>P</mi><mo stretchy="false">(</mo><mover accent="true"><mi>Q</mi><mo stretchy="false">~</mo></mover><mo stretchy="false" lspace=".28em" rspace=".28em">∣</mo><mi>Q</mi><mo separator="true" lspace="0" rspace=".17em">,</mo><mi>θ</mi><mo stretchy="false">)</mo></mrow><mo>+</mo><mrow id="term2"><mi>λ</mi><msup><mrow><mo stretchy="false" lspace="0" rspace="0">‖</mo><mi>θ</mi><mo stretchy="false" lspace="0" rspace="0">‖</mo></mrow><mn>2</mn></msup></mrow></math>
+  </div>
+  <div class="note" id="n1">make the rankings likely</div>
+  <div class="note" id="n2">keep scores near zero</div>
+</div>
+<div id="caption"><h1></h1><p></p></div>
+<script>
+const D = window.DATA, $ = (id) => document.getElementById(id);
+const clamp = (v) => Math.min(1, Math.max(0, v));
+const ease = (v) => { v = clamp(v); return v * v * (3 - 2 * v); };
+const ramp = (t, from, length = .5) => ease((t - from) / length);
+const mix = (a, b, v) => a + (b - a) * v;
+const show = (id, v) => { $(id).style.opacity = v; };
+
+// ---- Timeline, in seconds ----
+const T1 = D.footage / D.fps;           // the interface
+const VARY = 6.5, PERSON = 2.5;          // the hidden scores, then three people's impressions of them
+const GATHER = VARY + 1.6 + PERSON * 3 + 1.2;    // many people's impressions, averaged
+const SURVEY = GATHER + 6.5, PICK = SURVEY + T1;
+// One ranking: first as observed, then rebuilt one choice at a time.
+const choices = [PICK + 5];              // when each choice starts, and when the last one ends
+for (const length of [5, 3.6, 2.2, 1.9, 1.7, 1.3]) choices.push(choices.at(-1) + length);
+const WHOLE = choices.at(-1) + .2;
+// Adding the real rankings: the first three slowly, then faster and faster until all are in.
+const SINGLE = 2.8, RUSH = 9;
+const FIT = WHOLE + 6, MOVE = FIT + 4.5, ALL = MOVE + 3 * SINGLE + RUSH, SCALE = ALL + 4, END = SCALE + 8;
+const captions = [
+  [0, "We assume each robot has a hidden score, θ", "This score is how robot-like people find the robot on average. We can’t observe the score directly."],
+  [VARY, "Each person’s impression varies around the hidden score", "If people rank the robots by their own impressions, their rankings may differ."],
+  [GATHER, "To estimate the hidden score, we aggregate many people’s viewpoints", "One person’s impression can be far from the hidden score, but the average of many gets close."],
+  [SURVEY, "We ask people to rank six robots at a time", "People drag each robot onto a line, from least to most robot-like."],
+  [SURVEY + T1 * .55, "We ask people to rank six robots at a time", "We asked 248 people to rank three sets of robots on each of four perceptual axes."],
+  [PICK, "This is the ranking we observed from one person", "How likely is this ranking, given the robots’ hidden scores?"],
+  [choices[0] - 1.4, "We model the ranking as a series of choices", "First, the person picks the most robot-like of all six. Robots with higher scores are more likely to be picked."],
+  [choices[1], "We model the ranking as a series of choices", "Next, the person picks the most robot-like of the five robots that are left."],
+  [choices[2], "We model the ranking as a series of choices", "The person keeps picking until every robot is sorted."],
+  [WHOLE, "Multiply the choices to get the chance of the whole ranking", "This way of modeling rankings is called the Plackett-Luce model."],
+  [FIT, "We find the scores that make people’s rankings most likely", "Every robot starts with the same score."],
+  [MOVE - .3, "Each ranking updates the scores", "After each ranking, we find the scores that best explain all of the rankings so far."],
+  [ALL, `We keep the scores that best explain all ${D.rankings} rankings`, "Each ranking covers only six robots, but together the rankings connect all 201 robots."],
+  [SCALE, "Rescale so the scores run from 0 to 100", "We repeat these steps for human-, animal-, and machine-likeness."],
+];
+
+// ---- The example ranking ----
+const final = D.steps.at(-1), index = new Map(D.names.map((n, i) => [n, i]));
+const six = D.example.map(([name, x]) => ({ name, x, theta: final[index.get(name)] }));
+const slot = (i) => 145 + i * 198;                      // least robot-like on the left, as in the survey
+const pool = [2, 4, 0, 5, 3, 1].map(slot);              // where each robot waits, in no particular order
+const places = ["6th, least robot-like", "5th", "4th", "3rd", "2nd", "1st, most robot-like"];
+six.forEach((r, i) => {
+  r.node = document.createElement("div"); r.node.className = "robot";
+  r.node.innerHTML = `<img src="../docs/robots/${D.images[r.name]}"><b>${r.name}</b><span class="theta"><math><mi>θ</mi><mo>=</mo><mn>${r.theta.toFixed(1).replace("-", "−")}</mn></math></span>`;
+  r.bar = document.createElement("div"); r.bar.className = "bar";
+  r.percent = document.createElement("div"); r.percent.className = "percent";
+  const card = document.createElement("div"); card.className = "slot"; card.style.left = `${slot(i) - 80}px`;
+  card.innerHTML = `<span>${places[i]}</span><img src="../docs/robots/${D.images[r.name]}">`;
+  r.ghost = card.lastChild;
+  r.kept = document.createElement("div"); r.kept.className = "kept"; r.kept.style.left = `${slot(i) - 80}px`;
+  r.kept.textContent = `${Math.round(chances(i + 1)[i] * 100)}%`;
+  $("slots").append(card, r.kept);
+  $("robots").append(r.node); $("bars").append(r.bar, r.percent);
+});
+// Chance of each robot being picked when only the first `left` (least robot-like) remain.
+function chances(left) {
+  const e = six.map((r, i) => (i < left ? Math.exp(r.theta) : 0));
+  const total = e.reduce((a, b) => a + b);
+  return e.map((v) => v / total);
+}
+const picks = [6, 5, 4, 3, 2].map((left) => chances(left)[left - 1]);
+const whole = picks.reduce((a, b) => a * b);
+$("product").innerHTML = picks.map((p) => p.toFixed(2)).join(" × ") + ` × 1 ≈ <b class="pink">${whole.toPrecision(2)}</b>, or about 1 in ${Math.round(1 / whole)}`;
+
+// ---- Hidden scores: one row per robot, most robot-like at the top ----
+// Plackett-Luce is the same as ranking by score plus Gumbel noise, so that is the noise drawn here.
+const GAMMA = 0.5772, LEFT = 250, RIGHT = 800, rowY = (rank) => 196 + rank * 76;
+const hiddenLow = six[0].theta - 2.2, hiddenHigh = Math.max(...six.map((r) => r.theta)) + 4;
+const hiddenX = (v) => LEFT + ((v - hiddenLow) / (hiddenHigh - hiddenLow)) * (RIGHT - LEFT);
+const density = (d) => Math.exp(-(d + GAMMA) - Math.exp(-(d + GAMMA)));       // averages to the score
+let seed = 11;
+const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+for (let i = 0; i < 20; i++) random();
+const people = [0, 1, 2].map(() => six.map((r) => r.theta - GAMMA - Math.log(-Math.log(random()))));
+let drawing = $("hidden");
+const svg = (tag, attributes, text = "") => {
+  const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [k, v] of Object.entries(attributes)) node.setAttribute(k, v);
+  node.textContent = text;
+  drawing.append(node);
+  return node;
+};
+const photo = (r, x, y, width = 90, height = 64) => svg("image", { href: `../docs/robots/${D.images[r.name]}`, x, y, width, height });
+const columnX = (p) => 925 + p * 125;
+const pinkDot = { r: 8, fill: "#d6336c" }, openDot = { r: 8, fill: "#fff", stroke: "#1f1a1c", "stroke-width": 3 };
+svg("line", { x1: LEFT, x2: RIGHT, y1: 618, y2: 618, stroke: "#d6336c", "stroke-width": 3 });
+svg("path", { d: `M${RIGHT} 611l13 7-13 7z`, fill: "#d6336c" });
+svg("text", { x: LEFT, y: 646 }, "Less robot-like");
+svg("text", { x: RIGHT + 12, y: 646, "text-anchor": "end" }, "More robot-like");
+six.forEach((r, i) => {
+  const y = rowY(5 - i);
+  svg("line", { x1: LEFT, x2: RIGHT, y1: y, y2: y, stroke: "#e6dfe1", "stroke-width": 1.5 });
+  photo(r, 40, y - 60); svg("text", { x: 145, y: y - 18 }, r.name);
+  const points = Array.from({ length: 141 }, (_, k) => hiddenLow + (k / 140) * (hiddenHigh - hiddenLow));
+  r.curve = svg("path", { fill: "#ffd0dc", d: `M${LEFT} ${y}` + points.map((v) => `L${hiddenX(v)} ${y - 150 * density(v - r.theta)}`).join("") + `L${RIGHT} ${y}Z` });
+  r.dot = svg("circle", { cx: hiddenX(r.theta), cy: y, ...pinkDot });
+  r.symbol = svg("text", { x: hiddenX(r.theta), y: y - 15, "text-anchor": "middle", "font-style": "italic", "font-weight": 700, fill: "#d6336c", "font-size": 24 }, "θ");
+  r.seen = svg("circle", { cy: y, ...openDot });
+});
+const columns = people.map((sees, p) => ({
+  head: svg("text", { x: columnX(p), y: 126, "text-anchor": "middle", "font-weight": 700 }, `Person ${p + 1}`),
+  pictures: six.map((r, i) => [sees[i], r]).sort((a, b) => b[0] - a[0]).map(([, r], rank) => photo(r, columnX(p) - 45, rowY(rank) - 60)) }));
+const key = [
+  svg("circle", { cx: 259, cy: 685, ...pinkDot }), svg("text", { x: 275, y: 692 }, "hidden score"),
+  svg("circle", { cx: 423, cy: 685, ...openDot }), svg("text", { x: 439, y: 692 }, "one person’s impression"),
+  svg("text", { x: columnX(1), y: 646, "text-anchor": "middle", fill: "#574e52" }, "Simulated rankings")];
+
+// Many more people: a small dot for each impression, and their running average.
+const GATHERED = 100;
+seed = 5; for (let i = 0; i < 20; i++) random();
+six.forEach((r, i) => {
+  const y = rowY(5 - i);
+  r.impressions = Array.from({ length: GATHERED }, () => {
+    const value = r.theta - GAMMA - Math.log(-Math.log(random()));
+    const height = 6 + random() * Math.max(0, 150 * density(value - r.theta) - 12);
+    return { value, node: svg("circle", { cx: hiddenX(value), cy: y - height, r: 3.5, fill: "#1f1a1c" }) };
+  });
+  r.average = svg("circle", { cy: y, ...openDot, r: 11, fill: "none" });
+});
+
+const gatherKey = [
+  svg("circle", { cx: 138, cy: 685, ...pinkDot }), svg("text", { x: 154, y: 692 }, "hidden score"),
+  svg("circle", { cx: 302, cy: 685, r: 3.5, fill: "#1f1a1c", opacity: .45 }), svg("text", { x: 314, y: 692 }, "one person’s impression"),
+  svg("circle", { cx: 571, cy: 685, ...openDot, r: 11, fill: "none" })];
+const gatherCount = svg("text", { x: 592, y: 692, "font-weight": 700 });
+gatherKey.push(gatherCount);
+
+function drawHidden(t) {
+  show("hidden", 1 - ramp(t, SURVEY - .4, .4));
+  if (t >= SURVEY) return;
+  const vary = ramp(t, VARY + .3, .8);
+  $("hidden").setAttribute("viewBox", `${-215 * (1 - vary + ramp(t, GATHER, .9))} 0 1280 720`);      // centered until the rankings need the room
+  const single = 1 - ramp(t, GATHER - .2, .4);           // the three people leave
+  key.forEach((n) => { n.style.opacity = ramp(t, VARY + 1.3) * single; });
+  const count = Math.max(1, Math.round(GATHERED * clamp((t - GATHER - .9) / 3.4) ** 1.6));
+  const gathering = ramp(t, GATHER + .8, .3);
+  gatherKey.forEach((n) => { n.style.opacity = gathering; });
+  gatherCount.textContent = `average of ${count} simulated ${count === 1 ? "person" : "people"}`;
+  six.forEach((r) => {
+    r.impressions.forEach(({ value, node }, k) => { node.style.opacity = k < count && value < hiddenHigh ? .45 * gathering : 0; });
+    r.average.setAttribute("cx", hiddenX(r.impressions.slice(0, count).reduce((sum, d) => sum + d.value, 0) / count));
+    r.average.style.opacity = gathering;
+  });
+  const since = t - VARY - 1.6, person = Math.min(2, Math.max(0, Math.floor(since / PERSON))), part = since - person * PERSON;
+  six.forEach((r, i) => {
+    const appear = ramp(t, 1 + (5 - i) * .3, .4);
+    r.dot.style.opacity = appear; r.symbol.style.opacity = appear * (1 - vary);
+    r.curve.style.opacity = vary;
+    // Each impression starts at the hidden score and lands where this person sees the robot.
+    r.seen.setAttribute("cx", hiddenX(mix(r.theta, people[person][i], ease(part / .7))));
+    r.seen.style.opacity = since < 0 ? 0 : ramp(part, 0, .15) * (person < 2 ? 1 - ramp(part, PERSON - .25, .25) : 1) * single;
+  });
+  columns.forEach(({ head, pictures }, p) => {
+    const start = VARY + 1.6 + p * PERSON;
+    head.style.opacity = ramp(t, start, .3) * single;
+    pictures.forEach((n, rank) => { n.style.opacity = ramp(t, start + .85 + rank * .1, .3) * single; });
+  });
+}
+
+// ---- All 201 robots ----
+const low = Math.min(...final), high = Math.max(...final);
+const across = (theta) => 90 + ((theta - low) / (high - low)) * 1100;
+let radius = 13;
+const settle = new Function("radius", `${D.settle}; return settle;`)(radius);
+const nodes = settle(D.names.map((name, i) => ({ name, i, x: across(final[i]) })), 16);
+const reach = Math.max(...nodes.map((n) => Math.abs(n.y)));
+const sheet = new Image(); sheet.src = "../docs/robots.jpg";
+const middle = 455;
+
+function rankingsAt(t) {
+  const since = t - MOVE;
+  if (since <= 0) return 0;
+  if (since < 3 * SINGLE) { const k = Math.floor(since / SINGLE); return k + ease((since / SINGLE - k - .3) / .4); }
+  return Math.min(D.rankings, 3 + (D.rankings - 3) * clamp((since - 3 * SINGLE) / RUSH) ** 1.6);
+}
+// Which ranking is in the box. The rest stream past it, at most about four per frame, and five are in view, so all are seen.
+function beltAt(t) {
+  const since = Math.max(0, t - MOVE), k = Math.floor(since / SINGLE);
+  return k < 3 ? k + ease((since / SINGLE - k - .84) / .16) : Math.min(D.rankings - 1, rankingsAt(t));
+}
+const firstSeen = D.names.map(() => Infinity);          // the ranking in which each robot first appears
+D.orders.forEach((order, k) => { for (const i of order) firstSeen[i] = Math.min(firstSeen[i], k); });
+// Before any rankings the robots share one score, so line them up in a column.
+[...nodes].sort((a, b) => a.y - b.y).forEach((n, k) => { n.column = (k / (nodes.length - 1) - .5) * 370; });
+
+function drawSwarm(t) {
+  const c = $("canvas").getContext("2d");
+  c.setTransform(1.5, 0, 0, 1.5, 0, 0);
+  c.clearRect(0, 0, 1280, 720);
+  const progress = rankingsAt(t), before = Math.floor(progress), after = Math.min(before + 1, D.rankings);
+  // Rescaling: the 0 to 100 lines appear on the θ scale, then everything stretches and shifts together.
+  const stretch = ramp(t, SCALE + 1.4, 1.8), zoom = mix(.72, 1, stretch);
+  const view = (x) => mix(640 + (x - across(0)) * .72, x, stretch);
+  const spread = ease((progress - 3) / 250);
+  c.fillStyle = "#e6dfe1"; c.textAlign = "center"; c.font = "20px Atkinson";
+  const ticks = (values, x, label, lines, labels) => {
+    for (const v of values) {
+      c.globalAlpha = lines; c.fillStyle = "#e6dfe1"; c.fillRect(view(x(v)) - .75, 250, 1.5, 410);
+      c.globalAlpha = labels; c.fillStyle = "#574e52"; c.fillText(label(v), view(x(v)), 688);
+    }
+    c.globalAlpha = 1;
+  };
+  const whole = []; for (let v = Math.ceil(low); v <= high; v++) whole.push(v);
+  ticks(whole, across, (v) => (v === 0 ? "θ = 0" : String(v).replace("-", "−")), 1 - ramp(t, SCALE + .3, .5), 1 - ramp(t, SCALE + .3, .4));
+  ticks([0, 25, 50, 75, 100], (v) => across(low + (v / 100) * (high - low)), String, ramp(t, SCALE + .6, .5), ramp(t, SCALE + .6, .5));
+  c.globalCompositeOperation = "multiply";
+  const focus = ramp(t, SCALE + 3.6, .8);
+  const chosen = new Set(six.map((r) => r.name));
+  const at = (n) => {
+    const x = across(mix(D.steps[before][n.i], D.steps[after][n.i], progress - before));
+    return [view(x + (n.x - across(final[n.i])) * spread),
+      middle + mix(n.column, zoom * n.y * Math.min(1, 195 / reach), spread)];
+  };
+  const draw = (n, size, x, y) => {
+    const cell = D.cells[n.name];
+    c.drawImage(sheet, (cell % 15) * 160, Math.floor(cell / 15) * 160, 160, 160, x - size / 2, y - size / 2, size, size);
+  };
+  for (const n of nodes) {
+    const seen = clamp((progress - firstSeen[n.i]) * 2);      // pale until a ranking includes the robot
+    c.globalAlpha = mix(.12, 1, seen) * (1 - .75 * focus);
+    draw(n, 25 * zoom, ...at(n));
+  }
+  // The ranking being added, shown at the right and ringed among the robots.
+  const adding = ramp(t, MOVE - .5) * (1 - ramp(t, SCALE - .4, .3));
+  if (adding) {
+    c.globalCompositeOperation = "source-over";
+    const since = t - MOVE, slow = 1 - ramp(t, MOVE + 3 * SINGLE + .6, 1.2);
+    const belt = beltAt(t), shown = since < 3 * SINGLE ? Math.max(0, Math.floor(since / SINGLE)) : Math.round(belt);
+    const order = D.orders[shown], byIndex = (i) => nodes.find((n) => n.i === i);
+    if (since >= 0) for (const i of order) {
+      const n = byIndex(i), [x, y] = at(n);
+      c.globalAlpha = adding * slow; c.fillStyle = "#fff"; c.strokeStyle = "#d6336c"; c.lineWidth = 2.5;
+      c.beginPath(); c.arc(x, y, 21, 0, 7); c.fill(); c.stroke();
+      c.globalCompositeOperation = "multiply"; draw(n, 34, x, y); c.globalCompositeOperation = "source-over";
+    }
+    c.globalAlpha = adding; c.textAlign = "center"; c.fillStyle = "#1f1a1c"; c.font = "700 21px Atkinson";
+    const number = since < 0 ? 0 : shown + 1;
+    c.fillText(`${number} of ${D.rankings} rankings`, 1075, 268);
+    c.font = "17px Atkinson"; c.fillStyle = "#574e52";
+    c.fillText("Most robot-like", 1075, 298); c.fillText("Least robot-like", 1075, 661);
+    const arrive = ramp(t, MOVE - .5);
+    for (let k = Math.max(0, Math.ceil(belt - 1)); k <= Math.min(D.rankings - 1, belt + 3.5); k++) {
+      const away = k - belt;      // 0 in the box, positive for the rankings still to come
+      c.globalAlpha = adding * arrive * (away < 0 ? 1 + away : mix(1, .3, clamp(away))) * clamp(4 - away);
+      D.orders[k].forEach((i, place) => draw(byIndex(i), 50, 1075 + away * 62, 336 + place * 55.5));
+    }
+    c.globalAlpha = adding;
+    c.strokeStyle = "#d6336c"; c.lineWidth = 2.5; c.beginPath(); c.roundRect(1040, 308, 70, 334, 8); c.stroke();
+    c.globalCompositeOperation = "multiply";
+  }
+  c.globalAlpha = focus;
+  c.globalCompositeOperation = "source-over";
+  nodes.filter((n) => chosen.has(n.name)).sort((a, b) => a.x - b.x).forEach((n, i) => {
+    const score = ((final[n.i] - low) / (high - low)) * 100;
+    const x = across(final[n.i]), y = i % 2 ? 555 : 375;
+    c.fillStyle = "#fff"; c.strokeStyle = "#d6336c"; c.lineWidth = 3;
+    c.beginPath(); c.arc(x, y, 62, 0, 7); c.fill(); c.stroke();
+    c.save(); c.globalCompositeOperation = "multiply"; draw(n, 108, x, y); c.restore();
+    c.font = "700 25px Atkinson"; c.textAlign = "center"; c.fillStyle = "#d6336c";
+    c.lineWidth = 7; c.strokeStyle = "#fff"; c.lineJoin = "round";
+    const label = `${n.name} ${score.toFixed(0)}`;
+    c.strokeText(label, x, y + 90); c.fillText(label, x, y + 90);
+  });
+  c.globalAlpha = 1;
+}
+
+// A curly bracket under each part of the equation, with its label centered below.
+function bracket(term, note) {
+  const parts = $(term).children, left = parts[0].getBoundingClientRect().left;
+  const w = parts[parts.length - 1].getBoundingClientRect().right - left, m = w / 2;
+  $(note).style.cssText = `left:${left + m - 250}px;width:500px;top:198px`;
+  $(note).innerHTML = `<svg width="${w}" height="16" viewBox="0 0 ${w} 16" style="display:block;margin:0 auto" fill="none" stroke="#d6336c" stroke-width="2" stroke-linecap="round">
+    <path d="M1 1 Q1 8 9 8 H${m - 8} Q${m} 8 ${m} 15 Q${m} 8 ${m + 8} 8 H${w - 9} Q${w - 1} 8 ${w - 1} 1"/></svg>` + $(note).innerHTML;
+}
+
+let footage = -1;
+async function render(t) {
+  const k = captions.findLastIndex(([from]) => t >= from), [from, title, text] = captions[k];
+  document.querySelector("#caption h1").textContent = title;
+  document.querySelector("#caption p").textContent = text;
+  const next = captions[k + 1]?.[0] ?? Infinity;
+  const enter = k ? ramp(t, from, .35) : 1, leave = 1 - ramp(t, next - .25, .25);
+  document.querySelector("#caption p").style.opacity = Math.min(enter, leave);
+  document.querySelector("#caption h1").style.opacity =
+    Math.min(captions[k - 1]?.[1] === title ? 1 : enter, captions[k + 1]?.[1] === title ? 1 : leave);
+
+  // 0. The assumption
+  drawHidden(t);
+
+  // 1. The interface
+  show("s1", ramp(t, SURVEY, .4) * (1 - ramp(t, PICK - .4, .4)));
+  const frame = Math.min(D.footage - 1, Math.floor((t - SURVEY) * D.fps));
+  if (t >= SURVEY && t < PICK && frame !== footage) {
+    footage = frame;
+    $("footage").src = `${D.folder}/survey_${String(frame).padStart(4, "0")}.jpg`;
+    await $("footage").decode();
+  }
+
+  // 2. One ranking
+  show("s2", ramp(t, PICK, .4) * (1 - ramp(t, FIT - .4, .4)));
+  const joint = ramp(t, WHOLE, .6), scatter = ramp(t, choices[0] - 1.5, 1.1);
+  const turn = choices.findLastIndex((start) => t >= start);           // -1 before the first choice
+  const part = turn >= 0 && turn < 6 ? (t - choices[turn]) / (choices[turn + 1] - choices[turn]) : 0;
+  six.forEach((r, i) => {
+    const rank = 5 - i;                                                // 0 is picked first
+    // For the robot being picked: light up, then move down to its place.
+    const lit = rank === turn ? ease((part - .38) / .12) : rank < turn ? 1 : 0;
+    const landed = rank === turn ? ease((part - .56) / .3) : rank < turn ? 1 : 0;
+    const down = Math.max(1 - scatter, landed);
+    const x = mix(pool[i], slot(i), down), y = mix(180, 492, down);
+    r.node.style.left = `${x - 85}px`; r.node.style.top = `${y - 75}px`;
+    r.node.style.transform = `scale(${mix(.75, .62, down) * mix(1, 1.12, lit * (1 - landed))})`;
+    // The hidden score, until the robot is in its place and its chance takes that spot.
+    r.node.querySelector(".theta").style.marginTop = `${down * 14}px`;     // clear of the card's edge
+    r.node.querySelector(".theta").style.opacity = turn < 0 ? 1 : 1 - ease((landed - .6) / .4);
+    r.ghost.style.opacity = .16 * (1 - ease((down - .85) / .15));
+    r.node.style.zIndex = rank === turn ? 2 : 1;
+    const before = turn > 0 ? chances(7 - turn)[i] : 0, now = turn >= 0 && turn < 6 ? chances(6 - turn)[i] : 0;
+    const p = mix(before, now, ease(part / .16)), height = p * 52;
+    r.bar.style.left = `${pool[i] - 45}px`; r.percent.style.left = `${pool[i] - 85}px`;
+    r.bar.style.height = `${height}px`; r.bar.style.top = `${364 - height}px`; r.percent.style.top = "367px";
+    r.bar.style.background = lit > .5 ? "#d6336c" : "#ff91af";
+    r.percent.style.color = lit > .5 ? "#d6336c" : ""; r.percent.style.fontWeight = lit > .5 ? 700 : 400;
+    r.percent.textContent = `${Math.round(p * 100)}%`;
+    const visible = turn < 0 || turn > 5 ? 0 : (turn ? 1 : ease(part / .1)) * (1 - landed);
+    r.bar.style.opacity = visible; r.percent.style.opacity = visible;
+    r.kept.style.opacity = rank === turn ? ease((part - .82) / .12) : rank < turn ? 1 : 0;
+  });
+  show("eq1", ramp(t, choices[0] + .6) * (1 - joint));
+  show("product", ramp(t, WHOLE + .5)); show("eq2", ramp(t, WHOLE + 1.4));
+
+  // 3. All rankings
+  show("s3", ramp(t, FIT, .4));
+  const formula = 1 - ramp(t, SCALE - .3, .3);
+  show("eq3", ramp(t, FIT + .3) * formula);
+  show("n1", ramp(t, FIT + 1.3) * formula); show("n2", ramp(t, FIT + 2) * formula);
+  if (t >= FIT) drawSwarm(t);
+}
+// The picture shown before the video plays. The player's controls cover the bottom quarter, so that stays empty.
+function thumbnail() {
+  const low = Math.min(...final), high = Math.max(...final);
+  document.body.innerHTML = `<div id="caption" style="top:44px"><h1 style="font-size:54px">How we measure robot-likeness</h1>
+      <p style="font-size:28px">From people’s rankings to a score for each robot</p></div>
+    <svg style="position:absolute;left:592px;top:176px" width="96" height="96"><circle cx="48" cy="48" r="48" fill="#d6336c"/><path d="M37 27v42l35-21z" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></svg>
+    ${six.map((r, i) => `<div style="position:absolute;left:${170 + i * 188 - 85}px;top:290px;width:170px;text-align:center">
+      <img src="../docs/robots/${D.images[r.name]}" style="display:block;width:100%;height:160px;object-fit:contain;object-position:bottom">
+      <b class="pink" style="font-size:30px">${Math.round(((r.theta - low) / (high - low)) * 100)}</b></div>`).join("")}
+    <svg style="position:absolute;left:0;top:500px" width="1280" height="24"><defs><linearGradient id="g"><stop stop-color="#ffd0dc"/><stop offset="1" stop-color="#d6336c"/></linearGradient></defs>
+      <rect x="90" y="9" width="1090" height="6" fill="url(#g)"/><path d="M1178 1v22l18-11z" fill="#d6336c"/></svg>
+    <div style="position:absolute;left:90px;right:84px;top:524px;display:flex;justify-content:space-between"><span>Least robot-like</span><span>Most robot-like</span></div>`;
+  return Promise.all([...document.images].map((i) => i.decode())).then(() => 1);
+}
+const ready = Promise.all([document.fonts.load("20px Math"), document.fonts.load("20px Atkinson"), document.fonts.load("700 20px Atkinson"), sheet.decode(),
+  ...[...document.querySelectorAll(".robot img, .slot img, image")].map((i) => i.decode())]).then(() => { bracket("term1", "n1"); bracket("term2", "n2"); return END; });
+</script>
+</body>
+</html>

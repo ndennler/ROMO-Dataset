@@ -82,7 +82,8 @@ collect responses online. See [`survey/README.md`](survey/README.md).
 
 [`docs/`](docs/) is the [project page](https://ndennler.github.io/ROMO-Dataset/), which
 GitHub Pages serves. Its text is in `docs/index.html`. If the scores or results change,
-run `uv run docs/build.py` to update its data and images. To preview it, open
+run `uv run docs/build.py` to update its data and images, and
+`uv run video/make_video.py` (needs Google Chrome and ffmpeg) to update its video. To preview it, open
 `docs/index.html` in a browser.
 
 ## Data
@@ -142,7 +143,7 @@ Robot images belong to their respective owners; see the links in
 
 ## License
 
-- **Code** (`analysis/`, `survey/`, `docs/`, `run_all.py`): [MIT](LICENSE). The bundled marked
+- **Code** (`analysis/`, `survey/`, `docs/`, `video/`, `run_all.py`): [MIT](LICENSE). The bundled marked
   library (MIT) and Atkinson Hyperlegible font keep their own licenses.
 - **Data and results** (`data/`, `results/`):
   [CC BY 4.0](LICENSE-DATA). Please cite the paper if you use them.
