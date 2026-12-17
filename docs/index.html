@@ -66,8 +66,8 @@
     <ol id="steps" aria-labelledby="procedure">
       <li><strong>Initialize hidden score</strong> Give every robot the same starting score, θ&nbsp;=&nbsp;0. Each perceptual axis (e.g., robot-likeness) has its own set of scores.</li>
       <li><strong>Collect rankings</strong> Gather the rankings for that axis. We collected rankings from 248 people who ranked three sets of six robots per perceptual axis.</li>
-      <li><strong>Model ratings</strong> Use the current scores to compute how likely each ranking is. The Plackett-Luce model multiplies the chances of picking each robot in order.</li>
-      <li><strong>Fit scores to data</strong> Adjust the scores to make all of the rankings as likely as possible, with a small penalty that keeps scores near zero. Repeat until the scores stop changing.</li>
+      <li><strong>Model rankings</strong> Use the current scores to compute how likely each ranking is. The Plackett-Luce model multiplies the chances of picking each robot in order.</li>
+      <li><strong>Fit scores to rankings</strong> Adjust the scores to make all of the rankings as likely as possible, with a small penalty that keeps scores near zero. Repeat until the scores stop changing.</li>
     </ol>
   </div>
   <div class="panel" id="explore" role="tabpanel" aria-labelledby="tab-explore" hidden>
