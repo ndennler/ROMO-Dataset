@@ -2,7 +2,7 @@
 
 Run this after the scores or results change. The page text is in docs/index.html.
 
-Output:  docs/data.js, docs/robots/*.jpg, docs/robots.jpg, docs/preview.png
+Output:  docs/data.js, docs/robots/*.jpg, docs/robots.webp, docs/robots.jpg, docs/preview.png
 
 Usage:
     python docs/build.py
@@ -16,6 +16,7 @@ from pathlib import Path
 
 import numpy as np
 from PIL import Image
+from scipy import ndimage
 
 ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
@@ -56,13 +57,28 @@ def first_view(img, name):
     return crop
 
 
+def cut_out(picture):
+    """Make the white around the robot transparent, so that lines behind it are hidden.
+
+    Only white that reaches the edge of the picture is background. Closing small
+    breaks in the outline first keeps it from leaking into white robots.
+    """
+    ink = np.pad(np.asarray(picture).min(axis=2) < 248, 8)
+    ink = ndimage.binary_closing(ink, iterations=3)
+    solid = ndimage.binary_fill_holes(ink)[8:-8, 8:-8]
+    out = picture.convert("RGBA")
+    out.putalpha(Image.fromarray(np.uint8(solid * 255)))
+    return out
+
+
 def robots():
     with open(ROOT / "data" / "pl_ratings.csv", newline="") as f:
         scores = {r["robotName"]: r for r in csv.DictReader(f)}
     (DOCS / "robots").mkdir(exist_ok=True)
     out = []
-    # All the small pictures in one file, so the chart needs a single download.
+    # All the small pictures in one file, so the chart needs a single download. The video uses the .jpg.
     sheet = Image.new("RGB", (SHEET_COLUMNS * CELL, -(-len(scores) // SHEET_COLUMNS) * CELL), "white")
+    cutouts = Image.new("RGBA", sheet.size, (255, 255, 255, 0))
     with open(ROOT / "data" / "robots.csv", newline="") as f:
         for row in csv.DictReader(f):
             name, image = row["name"], row["image"].strip()
@@ -70,13 +86,17 @@ def robots():
             picture = Image.fromarray(first_view(np.asarray(picture), name))
             picture.thumbnail((420, 420))
             picture.save(DOCS / "robots" / image, quality=82, optimize=True)
+            cutout = cut_out(picture)
             picture.thumbnail((CELL - 4, CELL - 4))
+            cutout = cutout.resize(picture.size, Image.Resampling.LANCZOS)
             row_number, column = divmod(len(out), SHEET_COLUMNS)
-            sheet.paste(picture, (column * CELL + (CELL - picture.width) // 2,
-                                  row_number * CELL + (CELL - picture.height) // 2))
+            corner = (column * CELL + (CELL - picture.width) // 2, row_number * CELL + (CELL - picture.height) // 2)
+            sheet.paste(picture, corner)
+            cutouts.paste(cutout, corner)
             out.append({"name": name, "image": image, "link": row["link"].strip(),
                         "scores": [float(scores[name][f"{a}_rating"]) for a in AXES]})
     sheet.save(DOCS / "robots.jpg", quality=82, optimize=True)
+    cutouts.save(DOCS / "robots.webp", quality=85, method=6)
     return out
 
 

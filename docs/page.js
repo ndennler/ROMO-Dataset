@@ -29,11 +29,11 @@ let radius, plotWidth, plotHeight;
 let spots = [];        // [{robot, x, y}] for the current axis and width
 const swarm = $("swarm");
 const grid = svg("g");
-const CELL = 160, COLUMNS = 15;      // how build.py lays out robots.jpg
+const CELL = 160, COLUMNS = 15;      // how build.py lays out robots.webp
 const dots = new Map(robots.map((r, i) => {
   const group = svg("g", { class: "robot" });
   const picture = svg("svg", { viewBox: `${(i % COLUMNS) * CELL} ${Math.floor(i / COLUMNS) * CELL} ${CELL} ${CELL}` });
-  picture.append(svg("image", { href: "robots.jpg", width: COLUMNS * CELL, height: Math.ceil(robots.length / COLUMNS) * CELL }));
+  picture.append(svg("image", { href: "robots.webp", width: COLUMNS * CELL, height: Math.ceil(robots.length / COLUMNS) * CELL }));
   group.append(svg("circle"), picture);
   return [r, group];
 }));

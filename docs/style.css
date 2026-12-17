@@ -53,6 +53,7 @@ figure { margin: 0; }
 .panel { scroll-margin-top: 4.5rem; border: 1px solid var(--line); border-radius: 0 8px 8px 8px; padding: 1.75rem; }
 .panel[hidden] { display: none; }
 .panel > p { max-width: 46rem; }
+#correlations > p { max-width: none; }
 video { display: block; width: 100%; max-width: 52rem; aspect-ratio: 16 / 9; margin: 0 auto; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
 /* Four blocks with an arrow in each gap. */
 #procedure { margin: 1.5rem 0 .75rem; font-size: 1.15rem; }
@@ -70,13 +71,9 @@ video { display: block; width: 100%; max-width: 52rem; aspect-ratio: 16 / 9; mar
 input { font: inherit; padding: .35rem .6rem; border: 1px solid #8d8286; border-radius: 6px; width: 11rem; }
 .explorer { display: grid; grid-template-columns: minmax(0, 1fr) 17rem; gap: 2rem; align-items: start; }
 #swarm { display: block; width: 100%; cursor: pointer; touch-action: pan-y; -webkit-tap-highlight-color: transparent; }
-/* Multiplying hides the photos' white corners where neighbours meet. */
-#swarm .robot { mix-blend-mode: multiply; }
 #swarm.ready .robot { transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
 #swarm .robot circle { fill: none; }
-#swarm .robot.on { mix-blend-mode: normal; }
 #swarm.ready .robot.on { transition-duration: .15s; }
-#swarm .robot.on svg { mix-blend-mode: multiply; }
 #swarm .robot.on circle { fill: #fff; stroke: var(--pink); stroke-width: 3; vector-effect: non-scaling-stroke; }
 #swarm.locked .robot.on circle { stroke-width: 6; }
 #swarm line { stroke: var(--line); }
